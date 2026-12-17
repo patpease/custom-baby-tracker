@@ -1,0 +1,21 @@
+# The scheduled Worker that sends push reminders. Deployed by
+# .github/workflows/deploy.yml (wrangler deploy -c cron/wrangler.toml).
+# It needs no secrets: the push signing key is in D1 (server/push.ts).
+# scripts/setup.sh fills in the names, the database id and APP_URL.
+name = "baby-tracker-reminders"
+main = "index.ts"
+compatibility_date = "2026-09-01"
+workers_dev = false
+preview_urls = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+# The app's address, sent to Apple and Google as the push "subject".
+APP_URL = "https://baby-tracker.pages.dev"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "baby-tracker"
+database_id = "REPLACE_WITH_YOUR_D1_ID"

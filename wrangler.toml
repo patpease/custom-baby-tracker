@@ -1,0 +1,21 @@
+# Cloudflare Pages project for the tracker. scripts/setup.sh fills in the
+# names and the database id from your PROJECT name.
+# Deploy: npm run deploy   (static app in dist/, API in functions/)
+name = "baby-tracker"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "baby-tracker"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+migrations_dir = "migrations"
+
+# Milestone photos (private: served only to paired phones through /api/photos).
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "baby-tracker-photos"
+
+# Secrets (set with `wrangler pages secret put NAME`):
+#   SETUP_CODE    long one-time code that pairs the very first phone
+#   BACKUP_TOKEN  lets the nightly backup (backup-repo/) read /api/export

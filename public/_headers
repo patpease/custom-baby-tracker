@@ -1,0 +1,19 @@
+# Family-only app: never indexed, never framed. Images, fonts and scripts come
+# from our own origin only. No camera, microphone or location.
+/*
+  X-Robots-Tag: noindex, nofollow
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self'; font-src 'self'; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
+
+# Hashed by Vite, so safe to cache forever. HTML keeps the default, which
+# revalidates, so a deploy shows up the next time the app is opened.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The service worker is checked for updates on every launch.
+/sw.js
+  Cache-Control: no-cache

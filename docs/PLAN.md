@@ -1,6 +1,19 @@
 # Features and roadmap
 
-## What's in it
+What the tracker does today, what's planned, and what's only an idea. Each
+item is in exactly one of these states:
+
+| Status | Means |
+|---|---|
+| ✅ **Built** | In `main`, covered by the tests, works on the phones today. |
+| 🗺 **Planned** | Agreed and next in line, but **not built**. No code yet. |
+| 💡 **Idea** | Not planned and **not built**. Open to a proposal. |
+
+Want to help? See [Contributing](#contributing) at the end.
+
+## ✅ Built
+
+Everything in this table is in the app now.
 
 | Area | Features |
 |---|---|
@@ -14,28 +27,31 @@
 | Health | Medicines (set times, every N hours or as needed, with reminders); temperatures with the AAP fever rules by age; doctor visits from the AAP well-child schedule (questions, notes, measurements, screenings); vaccines against the AAP 2026 schedule |
 | Reminders | Web Push: feeds, pumping, a timer left running, medicines, the monthly recap |
 | Siri | Shortcuts that log a bottle, pumping, a diaper, sleep or a medicine, and read a status |
-| Themes | Three friends with their own art and colours: Ellie the elephant (lilac), Leo the lion (blue), Honey the bear (yellow); the home-screen icon set at build time; a Claude Code skill (`/new-theme`) for making more |
+| Themes | Three friends with their own art and colours: Ellie the elephant (lilac), Leo the lion (blue), Honey the bear (yellow); a bow for a girl, none for a boy; the home-screen icon set at build time; a Claude Code skill (`/new-theme`) for making more |
 | Data | Nightly backup to a private GitHub repo (`backup-repo/`), Download a backup, restore into an empty tracker, import from Huckleberry |
 
-## Roadmap
+## 🗺 Planned (not built yet)
 
-Next, in order, based on AAP guidance (HealthyChildren.org and the Bright
-Futures schedule):
+Next, in this order, based on AAP guidance (HealthyChildren.org and the
+Bright Futures schedule). None of these exist in the app yet.
 
-| # | Area | What lands | AAP basis | When |
-|---|---|---|---|---|
-| 1 | Iron | A prompt near 4 months to ask about iron; given through Medicines | Breastfed babies: 1 mg/kg a day from 4 months until iron-rich foods | ~4 months |
-| 2 | Teeth | First tooth and each tooth after it; first dental visit; fluoride varnish | Teething 4–7 months; dentist by 12 months or within 6 months of the first tooth; varnish every 6 months to age 5; rice-sized smear of fluoride toothpaste under 3 | From ~4 months |
-| 3 | Solids and allergens | First foods; each common allergen (peanut, egg, dairy, sesame…) with any reaction | Solids about 6 months; don't delay allergens | ~6 months |
+| # | Area | What it would add | AAP basis | From | Status |
+|---|---|---|---|---|---|
+| 1 | Iron | A prompt near 4 months to ask about iron; given through Medicines | Breastfed babies: 1 mg/kg a day from 4 months until iron-rich foods | ~4 months | Not started |
+| 2 | Teeth | First tooth and each tooth after it; first dental visit; fluoride varnish | Teething 4–7 months; dentist by 12 months or within 6 months of the first tooth; varnish every 6 months to age 5; rice-sized smear of fluoride toothpaste under 3 | From ~4 months | Not started |
+| 3 | Solids and allergens | First foods; each common allergen (peanut, egg, dairy, sesame…) with any reaction | Solids about 6 months; don't delay allergens | ~6 months | Not started |
 
-Ideas, not planned:
+## 💡 Ideas (not planned, not built)
 
-- **Sleep prediction:** suggest the next sleep window from past sleep, feeds
-  and age.
-- **More caregivers:** grandparents or a nanny with their own phones.
-- **Home Screen widget:** last fed, amount fed against the target, a running
-  timer. Web apps can't add widgets, so this would need a widget app with a
-  read-only key scoped like the Siri keys.
+None of these exist in the app, and none is scheduled. A pull request or
+issue that takes one on is welcome; talk it through in an issue first for
+anything large.
+
+| Idea | What it would be | What to know first |
+|---|---|---|
+| Sleep prediction | Suggest the next sleep window from past sleep, feeds and age | Would need an AI service. It must be off by default, use each family's own key set as a secret in their own Cloudflare account (never in the repo or the app), and send nothing anywhere until a family turns it on. |
+| More caregivers | Grandparents or a nanny with their own phones | Caregivers are two fixed slots (`a`, `b`) today; this touches pairing, tagging and the recap. |
+| Home Screen widget | Last fed, fed against the target, a running timer | Web apps can't add widgets, so this needs a separate widget app with a read-only key scoped like the Siri keys. |
 
 ## Decisions worth knowing
 
@@ -54,3 +70,22 @@ Ideas, not planned:
 - **iPhone limits:** a web app gets no Lock Screen widget, Live Activity,
   Watch app or Apple Health. Web Push (iOS 16.4+, home-screen apps) and Siri
   through a Shortcut that calls the API do work.
+
+## Contributing
+
+Pull requests are welcome. Every one is reviewed by the maintainers before it
+reaches `main`; nothing merges on its own. How it works:
+
+1. **Pick something.** A 🗺 Planned row (in order) or a 💡 Idea, or a fix. For
+   anything large, open an issue first so the approach can be agreed.
+2. **Build it the repo's way.** [`CLAUDE.md`](../CLAUDE.md) holds the rules
+   (privacy, units, offline queue, migrations, icons, pronouns). Working in
+   Claude Code? It reads that file for you.
+3. **Check it.** `npm test && npm run build`, and look at UI changes at 390 px
+   in light and dark mode. The Check workflow runs the same on every pull
+   request.
+4. **Open the pull request** and fill in the template. When it merges, move
+   its row in this file from Planned or Ideas to Built in the same pull
+   request.
+
+Details: [`CONTRIBUTING.md`](../CONTRIBUTING.md).

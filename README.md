@@ -292,7 +292,9 @@ theme" (see [Make your own theme](#make-your-own-theme)), "add a third
 caregiver". Ask it to run `npm test && npm run build`
 before you push.
 
-Ideas on the roadmap are in [`docs/PLAN.md`](docs/PLAN.md).
+What's built, what's planned and what's only an idea is in
+[`docs/PLAN.md`](docs/PLAN.md). Pull requests are welcome and are reviewed
+before they reach `main`: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 A tip if you use Claude Code in the cloud: deploying from a cloud session may
 not work, because its network proxy can replace the short-lived upload pass

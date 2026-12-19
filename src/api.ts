@@ -41,6 +41,6 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
 
 // ── shared types ────────────────────────────────────────────────────────────
 export type { Baby, Units };
-export interface AppSettings extends Units { show_nursing: boolean; show_sleep: boolean; feed_target_ml: number | null; night_start: number; night_end: number; feeding_parent: 'a' | 'b' | 'any' }
+export interface AppSettings extends Units { show_nursing: boolean; show_sleep: boolean; feed_target_ml: number | null; night_start: number; night_end: number; feeding_parent: 'a' | 'b' | 'any'; theme: string }
 export interface Caregiver { id: number; role: 'a' | 'b'; name: string }
 export interface Device { id: number; label: string; kind: 'phone' | 'shortcut'; created_at: string; last_seen: string | null; caregiver_id: number | null; caregiver: string | null; role: 'a' | 'b' | null }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { Say, useApp } from '../App';
+import { Say, useApp, useFriend } from '../App';
 import { Art, Icon, avatarName } from '../icons';
 import { href } from '../router';
 import { agoText, clock, dayStart, durText, today, upcoming } from '../dates';
@@ -24,6 +24,7 @@ type Open = { kind: Kind; existing?: LogEvent; stashCid?: string } | { stash: tr
 /** The Log screen: the numbers you check most, live timers, big buttons, today's list. */
 export function TodayPage() {
   const { baby, log, units, settings, caregivers } = useApp();
+  const friend = useFriend();
   const [open, setOpen] = useState<Open>(null);
   const [, tick] = useState(0);
   useEffect(() => {
@@ -156,7 +157,7 @@ export function TodayPage() {
 
           {log.loaded && !done.length && !running.length ? (
             <section class="empty card">
-              <Art name="illustrations/pond" class="scene" alt="Ellie asleep by a pond" />
+              <Art name="illustrations/pond" class="scene" alt={`${friend.name} asleep by a pond`} />
               <h2>Nothing logged yet</h2>
               <p class="muted">Tap a button above after a bottle, a pumping session or a diaper. It shows on both phones.</p>
               {!baby?.birth_date && <a class="btn" href={href({ name: 'baby' })}><Say t="Add {name’s} birth details" /></a>}

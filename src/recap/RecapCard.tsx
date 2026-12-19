@@ -44,7 +44,7 @@ export function RecapCard() {
     <section class="recap-section">
       {fresh && (
         <div class="recap-card">
-          <Art name="illustrations/ellie" />
+          <Art name="illustrations/mascot" />
           <div>
             <h2>Month {ready} recap</h2>
             <p>{short(start)} – {short(end)}</p>

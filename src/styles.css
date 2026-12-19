@@ -1,5 +1,5 @@
 /* The tracker — lilac-grey Ellie, pink inner ear, rose and
-   butter. Every colour is a token here; dark mode (deep indigo, dim enough for
+   butter (Leo's blue and Honey's yellow below). Every colour is a token here; dark mode (deep indigo, dim enough for
    night feeds) follows the phone's setting, in the one block below. */
 :root {
   --bg: #f7f4fc;          /* lilac cream */
@@ -69,6 +69,47 @@
   color-scheme: light;
 }
 
+/* Themes (shared/themes.ts): the same tokens in each friend's colours. Kind
+   colours (--k-*) and the recap's stay put. A theme's dark block below must
+   set every token its light block sets (tests/themes.test.ts checks). */
+:root[data-theme='lion'] {   /* Leo: blue */
+  --bg: #f3f7fd;
+  --bg-2: #e7effa;
+  --card: #ffffff;
+  --ink: #1f2a44;
+  --ink-soft: #5a6886;
+  --primary: #3f68a8;
+  --primary-ink: #ffffff;
+  --accent: #345a96;
+  --ellie: #6b97da;
+  --line: #d6e2f3;
+  --chip: #e2ebf8;
+  --switch-off: #cbd6e8;
+  --tab-off: #7a87a3;
+  --shadow: 0 6px 18px rgb(63 104 168 / 0.14);
+  --backdrop: rgb(17 26 44 / 0.45);
+  --swatch-edge: rgb(31 42 68 / 0.25);
+}
+
+:root[data-theme='bear'] {   /* Honey: yellow */
+  --bg: #fdf9ee;
+  --bg-2: #f8efd6;
+  --card: #ffffff;
+  --ink: #3a2f1c;
+  --ink-soft: #74664a;
+  --primary: #8a6514;
+  --primary-ink: #ffffff;
+  --accent: #7a5810;
+  --ellie: #e9b949;
+  --line: #eee0bb;
+  --chip: #f6ebcd;
+  --switch-off: #e1d6ba;
+  --tab-off: #968766;
+  --shadow: 0 6px 18px rgb(138 101 20 / 0.14);
+  --backdrop: rgb(28 23 13 / 0.45);
+  --swatch-edge: rgb(58 47 28 / 0.25);
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #17152a;
@@ -99,6 +140,44 @@
     --k-sleep: #c74fc0;
     --k-tint: 18%;
     color-scheme: dark;
+  }
+
+  :root[data-theme='lion'] {
+    --bg: #111a2c;
+    --bg-2: #17223a;
+    --card: #1c2943;
+    --ink: #e6eefb;
+    --ink-soft: #a3b3d2;
+    --primary: #a9c6f3;
+    --primary-ink: #111a2c;
+    --accent: #bdd3f7;
+    --ellie: #a9c6f3;
+    --line: #2d3e62;
+    --chip: #243557;
+    --switch-off: #3c4e74;
+    --tab-off: #8796b8;
+    --shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+    --backdrop: rgb(0 0 0 / 0.55);
+    --swatch-edge: rgb(230 238 251 / 0.35);
+  }
+
+  :root[data-theme='bear'] {
+    --bg: #1c170d;
+    --bg-2: #241e12;
+    --card: #2c2516;
+    --ink: #f8f0dc;
+    --ink-soft: #cbbb92;
+    --primary: #f2c14e;
+    --primary-ink: #1c170d;
+    --accent: #f5d27f;
+    --ellie: #f2c14e;
+    --line: #483c22;
+    --chip: #3a311c;
+    --switch-off: #55492e;
+    --tab-off: #a8996f;
+    --shadow: 0 6px 18px rgb(0 0 0 / 0.35);
+    --backdrop: rgb(0 0 0 / 0.55);
+    --swatch-edge: rgb(248 240 220 / 0.35);
   }
 }
 
@@ -830,3 +909,11 @@ input, select, textarea { font-size: max(16px, 1em); }
 .welcome > h1, .welcome > p { text-align: center; }
 .welcome > .baby-art { display: block; margin: 8px auto 0; }
 .welcome h2 { margin-top: 4px; }
+
+/* Theme picker (Settings, Welcome): one card per friend. */
+.theme-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 6px 0; }
+.theme-opt { display: grid; justify-items: center; gap: 2px; padding: 10px 4px 8px; min-height: var(--tap); border-radius: var(--radius-sm); border: 2px solid var(--line); background: var(--card); cursor: pointer; }
+.theme-opt img { width: 64px; height: 64px; }
+.theme-opt b { font-family: var(--font-head); font-weight: 600; }
+.theme-opt small { color: var(--ink-soft); font-size: 0.8rem; }
+.theme-opt[aria-checked='true'] { border-color: var(--primary); background: var(--chip); }

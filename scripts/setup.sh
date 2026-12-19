@@ -10,6 +10,7 @@
 # DOMAIN    optional custom domain on a zone in your Cloudflare account. Without
 #           it the app lives at https://PROJECT.pages.dev.
 # APP_NAME  optional name for the home-screen icon (default "Baby Tracker").
+# APP_ICON  optional friend on the home-screen icon: elephant (default), lion or bear.
 #
 # Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment.
 # Token permissions:
@@ -74,7 +75,7 @@ else
 fi
 
 echo "▸ Deploy"
-APP_NAME=${APP_NAME:-} npm run deploy
+APP_NAME=${APP_NAME:-} APP_ICON=${APP_ICON:-} npm run deploy
 npx wrangler deploy -c cron/wrangler.toml
 
 if [ -n "$DOMAIN" ]; then

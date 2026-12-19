@@ -73,7 +73,7 @@ export function BabyPage() {
       </header>
 
       <section class="card baby-hero">
-        <Art name="illustrations/ellie" class="baby-art" />
+        <Art name="illustrations/mascot" class="baby-art" />
         <div>
           <p class="baby-age">{age ?? <Say t="Add a birth date to see {their} age" />}</p>
           {baby?.birth_weight_g && <p class="muted small">Born at {formatWeight(baby.birth_weight_g, units.weight_unit)}{baby.birth_length_mm ? `, ${formatLength(baby.birth_length_mm, units.length_unit)}` : ''}</p>}

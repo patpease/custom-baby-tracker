@@ -2,10 +2,10 @@ import { useEffect, useState } from 'preact/hooks';
 import { Art } from '../icons';
 
 /**
- * A short burst of stars, hearts, peanuts and maple leaves when a milestone is
+ * A short burst of stars, hearts, the theme's treat (Ellie's peanuts) and maple leaves when a milestone is
  * reached. Skipped entirely under Reduce Motion. Fire by changing `trigger`.
  */
-const PIECES = ['celebrate/star', 'celebrate/heart', 'celebrate/peanut', 'celebrate/leaf'];
+const PIECES = ['celebrate/star', 'celebrate/heart', 'celebrate/treat', 'celebrate/leaf'];
 
 export function Celebrate({ trigger }: { trigger: number }) {
   const [bits, setBits] = useState<{ id: number; e: string; x: number; d: number }[]>([]);

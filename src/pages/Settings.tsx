@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { api, setToken, type Device, type Units } from '../api';
-import { Say, useApp } from '../App';
+import { Say, useApp, useFriend } from '../App';
 import { APP_NAME } from '../appName';
 import { poke } from '../sync';
 import { href } from '../router';
@@ -10,6 +10,7 @@ import { Seg } from '../components/Seg';
 import { ImportCard } from '../components/ImportCard';
 import { RemindersCard } from '../components/Reminders';
 import { TargetCard } from '../components/Target';
+import { ThemePicker } from '../components/ThemePicker';
 import { LENGTH_UNITS, VOLUME_UNITS, WEIGHT_UNITS } from '../../shared/units.ts';
 
 const UNIT_ROWS = [
@@ -25,6 +26,7 @@ export function SettingsPage() {
   const [myDevice, setMyDevice] = useState<number | null>(null);
   const [names, setNames] = useState<Record<number, string>>({});
   const [backup, setBackup] = useState<File | 'busy' | null>(null);
+  const friend = useFriend();
 
   const loadDevices = () => api<{ devices: Device[] }>('/api/devices').then((r) => setDevices(r.devices));
   useEffect(() => {
@@ -217,6 +219,13 @@ export function SettingsPage() {
       <TargetCard />
 
       <section class="card">
+        <h2 class="h-icon"><Icon name="settings/profile" />Theme</h2>
+        <p class="muted small">The friend in the pictures and stickers, and the app’s colours. Both phones change together.</p>
+        <ThemePicker />
+        <p class="muted small">The home-screen icon is chosen when the app is built (README → Themes).</p>
+      </section>
+
+      <section class="card">
         <h2 class="h-icon"><Icon name="log/nurse" />Nursing</h2>
         <label class="switch-row">
           <span>
@@ -315,7 +324,7 @@ export function SettingsPage() {
       <a class="card link-card" href={href({ name: 'gallery' })}>
         <Icon name="settings/gallery" class="link-card-icon" />
         <span>
-          <b>Ellie’s picture book</b>
+          <b>{friend.name}’s picture book</b>
           <small class="muted">Every scene, milestone sticker and family portrait in the app</small>
         </span>
         <Icon name="actions/chevron" class="list-icon" />

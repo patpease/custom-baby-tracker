@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { api, setToken } from '../api';
-import { Art, avatarName } from '../icons';
+import { Art, avatarName, currentTheme } from '../icons';
+import { themeOf } from '../../shared/themes.ts';
 import { APP_NAME } from '../appName';
 
 export function PairPage({ onPaired }: { onPaired: () => void }) {
@@ -27,7 +28,7 @@ export function PairPage({ onPaired }: { onPaired: () => void }) {
 
   return (
     <main class="pair">
-      <Art name="illustrations/home" class="scene" alt="Ellie outside a little house" />
+      <Art name="illustrations/home" class="scene" alt={`${themeOf(currentTheme()).name} outside a little house`} />
       <h1>{APP_NAME}</h1>
       <p class="muted">Let’s connect this phone.</p>
       <form onSubmit={submit} class="card form">

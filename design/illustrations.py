@@ -97,7 +97,8 @@ def frame(name, c, inner):
 
 
 # ── scenes ──────────────────────────────────────────────────────────────────
-def pond(c, night):
+def pond(c, night, m=None):
+    m = m or ellie
     """Nothing logged yet: Ellie asleep on the bank of a pond, a duckling on the water."""
     sky = (f'<path d="M196 22 a14 14 0 1 0 12 22 a11 11 0 1 1 -12 -22 Z" fill="{c["moon"]}"/>'
            + star4(158, 30, 4, c['star']) + star4(222, 66, 3, c['star']) + star4(36, 40, 3.5, c['star'])
@@ -111,10 +112,11 @@ def pond(c, night):
             f'<ellipse cx="200" cy="157" rx="12" ry="4" fill="{c["grass"]}"/>')
     zz = (f'<path d="M86 66 h8 l-8 9 h8 M100 52 h6 l-6 7 h6" stroke="{INK if not night else c["star"]}" stroke-width="2.4" '
           f'stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".75"/>')
-    return sky + trees + land + ellie(52, 122, 0.17, eyes='closed', rotate=-14) + duckling(160, 148, 0.9) + zz
+    return sky + trees + land + m(52, 122, 0.17, eyes='closed', rotate=-14) + duckling(160, 148, 0.9) + zz
 
 
-def hilltop(c, night):
+def hilltop(c, night, m=None):
+    m = m or ellie
     """Nothing to report yet: Ellie on a hilltop under a big tree, hills rolling away."""
     sky = star4(196, 28, 4, c['moon'] if night else '#FFFFFF') + (f'<circle cx="40" cy="30" r="12" fill="{c["moon"]}"/>' if not night else
           f'<path d="M40 18 a12 12 0 1 0 10 19 a9 9 0 1 1 -10 -19 Z" fill="{c["moon"]}"/>')
@@ -125,10 +127,11 @@ def hilltop(c, night):
     tree = (f'<path d="M64 98 V62" stroke="{c["wood2"]}" stroke-width="7" stroke-linecap="round"/>'
             f'<path d="M64 74 L52 62 M64 70 L76 58" stroke="{c["wood2"]}" stroke-width="4" stroke-linecap="round"/>'
             f'<circle cx="64" cy="46" r="24" fill="{c["grass2"]}"/><circle cx="44" cy="58" r="15" fill="{c["grass2"]}"/><circle cx="84" cy="56" r="16" fill="{c["grass2"]}"/>')
-    return sky + far + hills + tree + ellie(112, 108, 0.13, eyes='open', bow=True)
+    return sky + far + hills + tree + m(112, 108, 0.13, eyes='open', bow=True)
 
 
-def platform(c, night):
+def platform(c, night, m=None):
+    m = m or ellie
     """Offline: Ellie waiting on a train platform for the signal (train) to come back."""
     train = (f'<rect x="-30" y="70" width="104" height="52" rx="10" fill="{c["roof"]}"/>'
              f'<rect x="-30" y="100" width="104" height="6" fill="#FFFFFF" opacity=".85"/>'
@@ -143,10 +146,11 @@ def platform(c, night):
              f'<path d="M102 118 v10 M148 118 v10" stroke="{c["wood2"]}" stroke-width="4" stroke-linecap="round"/>')
     dots = ''.join(f'<circle cx="{x}" cy="62" r="3" fill="{c["stone2"]}"/>' for x in (112, 122, 132))
     sky = f'<circle cx="214" cy="22" r="1.6" fill="{c["star"]}"/>' + (star4(118, 24, 3.5, c['star']) if night else '')
-    return sky + train + plat + sign + bench + ellie(125, 98, 0.12, eyes='open') + dots
+    return sky + train + plat + sign + bench + m(125, 98, 0.12, eyes='open') + dots
 
 
-def spilled_milk(c, night):
+def spilled_milk(c, night, m=None):
+    m = m or ellie
     """Something went wrong: a tipped bottle, spilled milk, autumn leaves, a worried Ellie."""
     ground = (f'<path d="M0 118 C60 108 180 108 240 118 V180 H0 Z" fill="{c["grass"]}"/>'
               f'<path d="M0 140 C70 132 170 134 240 142 V180 H0 Z" fill="{c["grass2"]}"/>')
@@ -158,10 +162,11 @@ def spilled_milk(c, night):
             f'<rect x="108" y="120" width="18" height="9" rx="2" fill="#FF8DB8"/><path d="M113 120 q4 -8 8 0" fill="#FFD66B"/>'
             f'<path d="M122 146 h8 M122 154 h8" stroke="{c["stone2"]}" stroke-width="2" stroke-linecap="round"/></g></g>')
     leaves = maple(36, 30, 0.9, '#E8794A', 20) + maple(150, 22, 0.8, '#F2A35E', -30) + maple(178, 104, 0.7, '#E8794A', 50) + maple(20, 150, 0.8, '#F7C46B', -10)
-    return ground + tree + milk + leaves + ellie(64, 108, 0.15, eyes='open', worried=True)
+    return ground + tree + milk + leaves + m(64, 108, 0.15, eyes='open', worried=True)
 
 
-def cottage(c, night):
+def cottage(c, night, m=None):
+    m = m or ellie
     """Pairing: Ellie at home, a little gabled cottage with a porch."""
     sky = (star4(30, 28, 4, c['star']) + star4(214, 40, 3, c['star']) if night else
            f'<circle cx="210" cy="32" r="13" fill="{c["moon"]}"/>')
@@ -177,7 +182,7 @@ def cottage(c, night):
     tree = (f'<path d="M30 144 V108" stroke="{c["wood2"]}" stroke-width="6" stroke-linecap="round"/>'
             f'<circle cx="30" cy="96" r="22" fill="{c["grass2"]}"/><circle cx="16" cy="108" r="12" fill="{c["grass2"]}"/>')
     hearts = heart(104, 36, 0.9, '#FF6FA5') + heart(120, 22, 0.6, '#FF8DB8')
-    return sky + tree + house + ground + ellie(54, 146, 0.14, eyes='open', heart=False) + hearts
+    return sky + tree + house + ground + m(54, 146, 0.14, eyes='open', heart=False) + hearts
 
 
 SCENES = {'pond': pond, 'hilltop': hilltop, 'platform': platform, 'spilled-milk': spilled_milk, 'home': cottage}
@@ -186,16 +191,13 @@ SCENES = {'pond': pond, 'hilltop': hilltop, 'platform': platform, 'spilled-milk'
 CONFETTI = {
     'star': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + star4(24, 24, 18, '#FFD66B') + '</svg>',
     'heart': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + heart(24, 22, 2.1, '#FF6FA5') + '</svg>',
-    'peanut': ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g transform="rotate(-30 24 24)">'
+    'treat': ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g transform="rotate(-30 24 24)">'
                '<path d="M24 6 C31 6 33 12 31 17 C29.5 21 29.5 27 31 31 C33 36 31 42 24 42 C17 42 15 36 17 31 C18.5 27 18.5 21 17 17 C15 12 17 6 24 6 Z" fill="#E8C9A0"/>'
                '<path d="M20 13 h0 M27 15 h0 M21 34 h0 M27 35 h0 M24 24 h0" stroke="#C9A57A" stroke-width="2.4" stroke-linecap="round"/></g></svg>'),
     'leaf': '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">' + maple(24, 24, 1.9, '#E8794A', 12) + '</svg>',
 }
 
 if __name__ == '__main__':
-    for name, scene in SCENES.items():
-        (OUT / 'illustrations' / f'{name}.svg').write_text(frame(name, DAY, scene(DAY, False)))
-        (OUT / 'illustrations' / f'{name}-dark.svg').write_text(frame(name, NIGHT, scene(NIGHT, True)))
-    for name, svg in CONFETTI.items():
-        (OUT / 'celebrate' / f'{name}.svg').write_text(svg)
-    print('illustrations written')
+    # Every theme's scenes and confetti come from design/make_theme.py.
+    import runpy
+    runpy.run_path(str(Path(__file__).resolve().parent / 'make_theme.py'), run_name='__main__')

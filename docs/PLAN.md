@@ -14,6 +14,7 @@
 | Health | Medicines (set times, every N hours or as needed, with reminders); temperatures with the AAP fever rules by age; doctor visits from the AAP well-child schedule (questions, notes, measurements, screenings); vaccines against the AAP 2026 schedule |
 | Reminders | Web Push: feeds, pumping, a timer left running, medicines, the monthly recap |
 | Siri | Shortcuts that log a bottle, pumping, a diaper, sleep or a medicine, and read a status |
+| Themes | Three friends with their own art and colours: Ellie the elephant (lilac), Leo the lion (blue), Honey the bear (yellow); the home-screen icon set at build time; a Claude Code skill (`/new-theme`) for making more |
 | Data | Nightly backup to a private GitHub repo (`backup-repo/`), Download a backup, restore into an empty tracker, import from Huckleberry |
 
 ## Roadmap

@@ -4,6 +4,7 @@
 import type { Env } from './env';
 import { HttpError } from './http';
 import { getUnits } from './profile';
+import { themeOf } from '../shared/themes.ts';
 import { EVENT_FIELDS, type LogEvent } from '../shared/log.ts';
 import { isPushEndpoint, pushRequest, vapidPublicKey, type PushMessage, type PushSub } from '../shared/push.ts';
 import { FEED_CHOICES, PUMP_CHOICES, dueReminders, type ReminderPrefs } from '../shared/reminders.ts';
@@ -73,7 +74,7 @@ async function send(env: PushEnv, sub: SubRow, msg: PushMessage): Promise<number
 export async function testPush(env: Env, deviceId: number) {
   const sub = await env.DB.prepare('SELECT * FROM push_subs WHERE device_id = ?').bind(deviceId).first<SubRow>();
   if (!sub) throw new HttpError(404, 'Turn reminders on first');
-  const status = await send(env, sub, { title: 'Reminders are on', body: 'This is how they’ll look. Ellie says hi.', tag: 'test', url: '/#/settings' });
+  const status = await send(env, sub, { title: 'Reminders are on', body: `This is how they’ll look. ${themeOf((await getUnits(env)).theme).name} says hi.`, tag: 'test', url: '/#/settings' });
   if (status >= 300) throw new HttpError(502, status === 404 || status === 410 ? 'This phone’s subscription expired. Turn reminders off and on again.' : `The push service said no (${status}). Try again?`);
   return { ok: true };
 }

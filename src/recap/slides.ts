@@ -157,7 +157,7 @@ export function marks(g: CanvasRenderingContext2D, i: number, n: number, color: 
 }
 
 // ── the slides ──────────────────────────────────────────────────────────────
-export const ART_NAMES = ['illustrations/ellie', 'recap/crown', 'recap/bottles', 'recap/diapers', 'avatars/a', 'avatars/b', 'celebrate/star', 'celebrate/heart', 'celebrate/peanut', 'celebrate/leaf'];
+export const ART_NAMES = ['illustrations/mascot', 'recap/crown', 'recap/bottles', 'recap/diapers', 'avatars/a', 'avatars/b', 'celebrate/star', 'celebrate/heart', 'celebrate/treat', 'celebrate/leaf'];
 export const artFor = (r: Recap) => [...ART_NAMES, ...r.milestones.filter((m) => m.sticker).map((m) => `stickers/${m.key}`)];
 
 export function slidesFor(r: Recap, name: string, u: Units, c: Record<string, string>, pron: Pronouns = 'they'): Slide[] {
@@ -177,7 +177,7 @@ export function slidesFor(r: Recap, name: string, u: Units, c: Record<string, st
       let y = para(g, whose, M, 250, { size: 46, head: true }, c.white, 1.05);
       y = para(g, month, M, y, { size: 46, head: true }, c.white, 1.05);
       line(g, `${short(r.start)} – ${short(r.end)}`, M, y + 6, { size: 20, weight: 700 }, c.white);
-      art(g, x, 'illustrations/ellie', W / 2, 500, 250);
+      art(g, x, 'illustrations/mascot', W / 2, 500, 250);
     },
   });
 
@@ -312,8 +312,8 @@ export function slidesFor(r: Recap, name: string, u: Units, c: Record<string, st
         label(g, sy('{They} grew'), 110, c.ink);
         line(g, hero, M, 196, { size: 72, head: true }, c.ink);
         if (second) para(g, second, M, 242, { size: 24, weight: 700 }, c.ink);
-        art(g, x, 'illustrations/ellie', W / 2, 460, 240);
-        for (const [px, py] of [[60, 330], [310, 320]] as const) art(g, x, 'celebrate/peanut', px, py, 30);
+        art(g, x, 'illustrations/mascot', W / 2, 460, 240);
+        for (const [px, py] of [[60, 330], [310, 320]] as const) art(g, x, 'celebrate/treat', px, py, 30);
       },
     });
   }
@@ -327,7 +327,7 @@ export function slidesFor(r: Recap, name: string, u: Units, c: Record<string, st
       label(g, sy('{Their} firsts'), 110, c.ink);
       if (!ms.length) {
         para(g, 'Big things are coming', M, 168, { size: 40, head: true }, c.ink, 1.1);
-        art(g, x, 'illustrations/ellie', W / 2, 430, 260);
+        art(g, x, 'illustrations/mascot', W / 2, 430, 260);
         return;
       }
       line(g, ms.length === 1 ? '1 milestone' : `${ms.length} milestones`, M, 166, { size: 40, head: true }, c.ink);
@@ -355,7 +355,7 @@ export function slidesFor(r: Recap, name: string, u: Units, c: Record<string, st
       let y = para(g, 'Here’s to', M, 200, { size: 46, head: true }, c.white, 1.05);
       y = para(g, `Month ${r.n + 1}`, M, y, { size: 46, head: true }, c.butter, 1.05);
       line(g, `Love, ${t.names.a} and ${t.names.b}`, M, y + 6, { size: 20, weight: 700 }, c.white);
-      art(g, x, 'illustrations/ellie', W / 2, 500, 230);
+      art(g, x, 'illustrations/mascot', W / 2, 500, 230);
     },
   });
   return s;

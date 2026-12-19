@@ -35,6 +35,8 @@ Each family sets these when the app is first opened, and can change them later:
 - What the two caregivers are called (Mom, Dad, Mama, Papa, Grandma, a first
   name…).
 - **Who pumps and nurses**: one caregiver, or "either" to pick on each entry.
+- A **theme**: Ellie the elephant (lilac), Leo the lion (blue) or Honey the
+  bear (yellow). See [Themes](#themes).
 - Units (oz or ml, lb or kg, in or cm), the night hours for sleep, a daily
   feeding target, and whether nursing and sleep tracking are shown at all.
 
@@ -91,6 +93,8 @@ into a chat.
 - **`DOMAIN`** (optional): for example `tracker.example.com`.
 - **`APP_NAME`** (optional): the name under the home-screen icon, such as
   `Ava’s Tracker`. It defaults to **Baby Tracker**.
+- **`APP_ICON`** (optional): the friend on the home-screen icon, `elephant`
+  (the default), `lion` or `bear`. See [Themes](#themes).
 
 The project name and domain show up in public certificate logs, and the app
 name is in the page that anyone with the address can load (the data is not).
@@ -126,7 +130,8 @@ git push
 In your repository, under **Settings → Secrets and variables → Actions**:
 
 - **Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- **Variables:** `DEPLOY` = `true`, and `APP_NAME` if you chose one.
+- **Variables:** `DEPLOY` = `true`, and `APP_NAME` and `APP_ICON` if you
+  chose them.
 
 From now on, every push to `main` runs the tests, applies new database
 migrations, and deploys the app and the reminders Worker
@@ -140,8 +145,9 @@ migrations, and deploys the app and the reminders Worker
 3. Open the app **from the new icon**, not from Safari.
 4. Pick **Caregiver 1** or **Caregiver 2**, and type the setup code from
    `.setup-secrets.txt`. It only works while no phone is connected.
-5. Fill in the **Welcome** screen: the baby's name, birth date, pronouns, what
-   you're each called, and who pumps and nurses.
+5. Fill in the **Welcome** screen: pick a friend (the theme), then the baby's
+   name, birth date, pronouns, what you're each called, and who pumps and
+   nurses.
 6. On the second iPhone, do steps 1–3. On the first phone, go to **Settings →
    Show a pairing code**, and type that code on the second phone. It works
    once, for 10 minutes.
@@ -157,6 +163,43 @@ A lost phone can be disconnected under **Settings → Connected phones**.
   entries and read a status, and walks you through building each Shortcut.
 - **Nightly backups:** see [Backups](#backups).
 - **Coming from Huckleberry:** see [Importing from Huckleberry](#importing-from-huckleberry).
+
+## Themes
+
+The tracker comes with three themes. Each has its own friend in the scenes,
+the 31 milestone stickers, the caregiver avatars, the celebration confetti,
+the Today tab icon and the app's colours, in light and dark mode.
+
+| Theme | Friend | Colours | Confetti treat |
+|---|---|---|---|
+| `elephant` (default) | Ellie | Lilac-grey, pink inner ear | Peanut |
+| `lion` | Leo | Blue, with a scalloped mane | Paw print |
+| `bear` | Honey | Yellow | Honey pot |
+
+Pick one on the Welcome screen or in **Settings → Theme**. It's a family
+setting, so both phones change together, and **Settings → picture book**
+shows every piece of art in the current theme.
+
+The **home-screen icon** is the one thing a setting can't change, because
+an iPhone keeps the icon it was given. Choose it when you build with
+`APP_ICON` (`elephant`, `lion` or `bear`): pass it to `npm run setup`, or set
+it as an Actions variable for GitHub deploys. To switch later, change it,
+redeploy, then remove the app from the home screen and add it again. Your
+data is kept, but a re-added app has to be paired again, so do one phone at a
+time and pair it with a code from the other (**Settings → Show a pairing
+code**).
+
+### Make your own theme
+
+Every picture is drawn in code (`design/themes.py`, `design/make_theme.py`),
+so a new friend is a few hundred lines of Python, not a design job. The repo
+includes a Claude Code skill for it,
+[`.claude/skills/new-theme/SKILL.md`](.claude/skills/new-theme/SKILL.md).
+Open your copy in Claude Code and type `/new-theme`, or ask for "a fox theme
+in orange called Pip". Claude asks what it needs, draws the friend, its
+stickers, scenes, avatars and icons, adds its colours, and checks it with the
+tests and screenshots. The same file is a written guide to the framework if
+you'd rather do it yourself.
 
 ## Backups
 
@@ -211,8 +254,8 @@ functions/api/[[route]].ts   every /api route
 server/                      the API's handlers: pairing, log, stash, health, push, backups
 shared/                      rules used by both the phone and the server (tested in tests/)
 src/                         the app (pages/, components/, recap/, styles.css)
-src/icons/                   the Ellie icon set (docs/ICONS.md)
-design/                      scripts that draw the art and build the WHO tables
+src/icons/                   the icon set (docs/ICONS.md); themes/<id>/ holds Leo's and Honey's art
+design/                      scripts that draw the art (make_theme.py) and build the WHO tables
 migrations/                  D1 schema
 cron/                        the reminders Worker
 scripts/setup.sh             one-time Cloudflare setup and first deploy
@@ -238,8 +281,9 @@ be checked at 390 px wide in both light and dark mode.
 The app was built with Claude Code, and [`CLAUDE.md`](CLAUDE.md) explains how
 the code fits together and the rules it follows: privacy, units, offline,
 icons, backups. Open your copy in Claude Code and ask for what your family
-needs. Examples: "add a bath log", "track tummy time", "change the colours to
-green", "add a third caregiver". Ask it to run `npm test && npm run build`
+needs. Examples: "add a bath log", "track tummy time", "make a green frog
+theme" (see [Make your own theme](#make-your-own-theme)), "add a third
+caregiver". Ask it to run `npm test && npm run build`
 before you push.
 
 Ideas on the roadmap are in [`docs/PLAN.md`](docs/PLAN.md).
@@ -250,7 +294,7 @@ Pages uses for files. Push to GitHub and let the Deploy workflow do it.
 
 ## Credits
 
-The Ellie art, icons and scenes were drawn in code by Claude (`design/`,
+The Ellie, Leo and Honey art, icons and scenes were drawn in code by Claude (`design/`,
 `docs/ICONS.md`). Growth curves use the WHO Child Growth Standards.
 Milestones follow the CDC's "Learn the Signs. Act Early." checklists. Health
 schedules follow the AAP.

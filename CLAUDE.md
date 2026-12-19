@@ -13,10 +13,12 @@ npm test && npm run build          # build includes tsc
 npm run db:migrate:local && npm run pages:dev   # then open :8788
 ```
 
-UI changes: look at them at 390 px wide in **both** light and dark mode. Dark
-mode follows the OS (`prefers-color-scheme`); every colour is a token in
-`src/styles.css` `:root`, overridden in the one dark media block. The palette
-is Ellie's (lilac-grey elephant, pink inner ear, rose and butter).
+UI changes: look at them at 390 px wide in **both** light and dark mode, and
+in more than one theme if colours or art are involved. Dark mode follows the
+OS (`prefers-color-scheme`); every colour is a token in `src/styles.css`
+`:root`, overridden in the one dark media block. The default palette is
+Ellie's (lilac-grey elephant, pink inner ear, rose and butter); each other
+theme overrides the same tokens in a `:root[data-theme]` block, light and dark.
 
 ## How the log works
 
@@ -162,6 +164,32 @@ is Ellie's (lilac-grey elephant, pink inner ear, rose and butter).
 - Siri Shortcuts keys are `devices` rows with `kind = 'shortcut'`; the
   router lets them reach only `/api/quick`. Keep it that way.
 
+## Themes
+
+- A theme is a friend (elephant Ellie, the default; lion Leo, blue; bear
+  Honey, yellow) plus the app's colours. The list is `THEMES` in
+  `shared/themes.ts`; the choice is the `theme` setting (family-wide,
+  validated with `isTheme`), cached on the phone as `ct.theme` so the first
+  paint is right. `applyTheme` in `src/icons.tsx` sets `data-theme` on
+  `<html>`, the status-bar colour and the art.
+- Art lookup: `Art`, `Icon` and `artUrl` try `src/icons/themes/<id>/<name>`
+  first, then `src/icons/<name>`. A theme draws exactly the files in
+  `themedArt()` (mascot, scenes with `-dark` twins, stickers, avatars,
+  `celebrate/treat`, `tabs/today`, `settings/profile`); everything else is
+  shared. Other themes' art is never inlined into the bundle
+  (`assetsInlineLimit` in `vite.config.ts`).
+- In text, name the friend with `useFriend()` (`friend.name`), never
+  "Ellie". Art names are generic: `illustrations/mascot`, `celebrate/treat`.
+- All art is drawn by `design/make_theme.py` from `design/themes.py` (faces,
+  palettes, sticker colours). Ellie's avatars, mascot, line icons and app
+  icon are hand-drawn (`hand_made`). The home-screen icon is build-time
+  (`APP_ICON`, `design/app-icons/<id>/`).
+- Theme colour blocks never touch `--k-*` or `--recap-*`, and each dark block
+  sets every token its light block does. `tests/themes.test.ts` checks this
+  and that every theme's set of files is complete.
+- A new theme: follow `.claude/skills/new-theme/SKILL.md`. Friends are
+  original animals, never a copy of an existing character.
+
 ## Pronouns, names and the first run
 
 - How the app talks about the baby comes from the profile: `pronouns`
@@ -211,8 +239,8 @@ is Ellie's (lilac-grey elephant, pink inner ear, rose and butter).
 - **localStorage goes through `src/storage.ts`** (try/catch). It holds only
   the device token and view preferences.
 - **Motion:** short and celebratory only, and none under Reduce Motion.
-- **Icons** are the custom Ellie set listed in `docs/ICONS.md`, in
-  `src/icons/`. UI icons are `currentColor` SVGs (24 × 24, 2 px round strokes)
+- **Icons** are the custom set listed in `docs/ICONS.md`, in
+  `src/icons/` (per-theme art in `src/icons/themes/`). UI icons are `currentColor` SVGs (24 × 24, 2 px round strokes)
   via the `Icon` component, never an icon font or a remote file. A new icon
   goes in `ICONS.md` first.
 - **Roadmap:** what's next, in order, is the table in `docs/PLAN.md` (iron,

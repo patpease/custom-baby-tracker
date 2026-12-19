@@ -6,6 +6,7 @@ import { BABY_FIELDS, validateBaby, ValidationError, type Baby } from '../shared
 import { DEFAULT_UNITS, isLengthUnit, isVolumeUnit, isWeightUnit, type Units } from '../shared/units.ts';
 import { DEFAULT_NIGHT, isHour } from '../shared/sleep.ts';
 import { TARGET_MAX_ML, TARGET_MIN_ML } from '../shared/target.ts';
+import { DEFAULT_THEME, isTheme } from '../shared/themes.ts';
 
 const hour = (v: string | undefined, fallback: number) => (v != null && v !== '' && isHour(Number(v)) ? Number(v) : fallback);
 
@@ -35,11 +36,11 @@ export async function saveBaby(env: Env, input: unknown): Promise<Baby> {
 export type FeedingParent = 'a' | 'b' | 'any';
 export const isFeedingParent = (v: unknown): v is FeedingParent => v === 'a' || v === 'b' || v === 'any';
 
-/** Units, nursing and sleep on/off, the night hours that decide nap or night (shared/sleep.ts), and who pumps and nurses. */
-export interface AppSettings extends Units { show_nursing: boolean; show_sleep: boolean; feed_target_ml: number | null; night_start: number; night_end: number; feeding_parent: FeedingParent }
+/** Units, nursing and sleep on/off, the night hours that decide nap or night (shared/sleep.ts), who pumps and nurses, and the picture theme (shared/themes.ts). */
+export interface AppSettings extends Units { show_nursing: boolean; show_sleep: boolean; feed_target_ml: number | null; night_start: number; night_end: number; feeding_parent: FeedingParent; theme: string }
 
 export async function getUnits(env: Env): Promise<AppSettings> {
-  const r = await env.DB.prepare("SELECT key, value FROM settings WHERE key IN ('volume_unit', 'weight_unit', 'length_unit', 'show_nursing', 'show_sleep', 'feed_target_ml', 'night_start', 'night_end', 'feeding_parent')").all<{ key: string; value: string }>();
+  const r = await env.DB.prepare("SELECT key, value FROM settings WHERE key IN ('volume_unit', 'weight_unit', 'length_unit', 'show_nursing', 'show_sleep', 'feed_target_ml', 'night_start', 'night_end', 'feeding_parent', 'theme')").all<{ key: string; value: string }>();
   const m = Object.fromEntries(r.results.map((x) => [x.key, x.value]));
   return {
     volume_unit: isVolumeUnit(m.volume_unit) ? m.volume_unit : DEFAULT_UNITS.volume_unit,
@@ -52,10 +53,11 @@ export async function getUnits(env: Env): Promise<AppSettings> {
     night_start: hour(m.night_start, DEFAULT_NIGHT.start),
     night_end: hour(m.night_end, DEFAULT_NIGHT.end),
     feeding_parent: isFeedingParent(m.feeding_parent) ? m.feeding_parent : 'a',
+    theme: isTheme(m.theme) ? m.theme : DEFAULT_THEME,
   };
 }
 
-/** Saves whichever settings were sent (default units, nursing and sleep on/off, night hours, who pumps and nurses); unknown values are refused. */
+/** Saves whichever settings were sent (default units, nursing and sleep on/off, night hours, who pumps and nurses, theme); unknown values are refused. */
 export async function saveUnits(env: Env, input: Record<string, unknown>): Promise<AppSettings> {
   const checks = { volume_unit: isVolumeUnit, weight_unit: isWeightUnit, length_unit: isLengthUnit } as const;
   const writes = [];
@@ -82,6 +84,10 @@ export async function saveUnits(env: Env, input: Record<string, unknown>): Promi
   if (input.feeding_parent !== undefined) {
     if (!isFeedingParent(input.feeding_parent)) throw new HttpError(400, 'Pick who pumps and nurses');
     writes.push(env.DB.prepare("INSERT INTO settings (key, value) VALUES ('feeding_parent', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(input.feeding_parent));
+  }
+  if (input.theme !== undefined) {
+    if (!isTheme(input.theme)) throw new HttpError(400, 'That theme isn’t one we have');
+    writes.push(env.DB.prepare("INSERT INTO settings (key, value) VALUES ('theme', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").bind(input.theme));
   }
   if (writes.length) await env.DB.batch([...writes, touch(env, 'settings')]);
   return getUnits(env);

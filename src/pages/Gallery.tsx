@@ -1,4 +1,4 @@
-import { Say } from '../App';
+import { Say, useFriend } from '../App';
 import { useState } from 'preact/hooks';
 import { artUrl, Icon } from '../icons';
 import { href } from '../router';
@@ -18,7 +18,7 @@ const SCENES = [
 ] as const;
 
 const FAMILY = [
-  { name: 'illustrations/ellie', title: 'Ellie' },
+  { name: 'illustrations/mascot', title: '' },  // the friend's name, filled in below
   { name: 'avatars/a', title: 'Caregiver 1' },
   { name: 'avatars/b', title: 'Caregiver 2' },
 ];
@@ -26,7 +26,7 @@ const FAMILY = [
 const CONFETTI = [
   { name: 'celebrate/star', title: 'Star' },
   { name: 'celebrate/heart', title: 'Heart' },
-  { name: 'celebrate/peanut', title: 'Peanut' },
+  { name: 'celebrate/treat', title: '' },       // the friend's treat
   { name: 'celebrate/leaf', title: 'Maple leaf' },
 ];
 
@@ -40,18 +40,20 @@ const prefersDark = () => {
   }
 };
 
-/** Settings → Ellie's picture book: every piece of art in the app, to enjoy any time. */
+/** Settings → the friend's picture book (Ellie's, Leo's…): every piece of art in the app, to enjoy any time. */
 export function GalleryPage() {
   const [night, setNight] = useState(prefersDark);
   const [open, setOpen] = useState<Open | null>(null);
   const scene = (n: string) => artUrl(`illustrations/${n}${night ? '-dark' : ''}`)!;
   const { reached } = useMilestones();
+  const friend = useFriend();
+  const title = (f: { name: string; title: string }) => f.title || (f.name === 'celebrate/treat' ? friend.treat : friend.name);
 
   return (
     <main class="page">
       <header class="page-head">
         <a class="icon-btn" href={href({ name: 'settings' })} aria-label="Back to Settings"><Icon name="actions/back" /></a>
-        <h1>Ellie’s picture book</h1>
+        <h1>{friend.name}’s picture book</h1>
       </header>
 
       <section class="card gallery-section">
@@ -99,9 +101,9 @@ export function GalleryPage() {
         <ul class="sticker-grid">
           {FAMILY.map((f) => (
             <li key={f.name}>
-              <button type="button" class="art-btn" onClick={() => setOpen({ src: artUrl(f.name)!, title: f.title })}>
+              <button type="button" class="art-btn" onClick={() => setOpen({ src: artUrl(f.name)!, title: title(f) })}>
                 <img src={artUrl(f.name)!} alt="" class="sticker" />
-                <small>{f.title}</small>
+                <small>{title(f)}</small>
               </button>
             </li>
           ))}
@@ -113,7 +115,7 @@ export function GalleryPage() {
         <p class="muted small">The little burst for happy moments.</p>
         <ul class="confetti-row">
           {CONFETTI.map((c) => (
-            <li key={c.name}><img src={artUrl(c.name)!} alt={c.title} /></li>
+            <li key={c.name}><img src={artUrl(c.name)!} alt={title(c)} /></li>
           ))}
         </ul>
       </section>

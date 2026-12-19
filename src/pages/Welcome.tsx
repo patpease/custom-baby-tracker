@@ -5,6 +5,7 @@ import { api } from '../api';
 import { useApp } from '../App';
 import { Art } from '../icons';
 import { Seg } from '../components/Seg';
+import { ThemePicker } from '../components/ThemePicker';
 import { poke } from '../sync';
 import { today } from '../dates';
 import type { Pronouns } from '../../shared/pronouns.ts';
@@ -43,10 +44,14 @@ export function WelcomePage() {
 
   return (
     <main class="page welcome">
-      <Art name="illustrations/ellie" class="baby-art" />
+      <Art name="illustrations/mascot" class="baby-art" />
       <h1>Welcome</h1>
       <p class="muted">A few details and you’re ready. You can change any of them later on the Baby tab and in Settings.</p>
       <form class="card form" onSubmit={save}>
+        <h2>Pick a friend</h2>
+        <p class="muted small">Who appears in the pictures and stickers. It sets the colours too.</p>
+        <ThemePicker id="welcome-theme" />
+
         <h2>The baby</h2>
         <label>
           Name

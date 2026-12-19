@@ -14,9 +14,10 @@ import { BabyPage } from './pages/Baby';
 import { SettingsPage } from './pages/Settings';
 import { GalleryPage } from './pages/Gallery';
 import { SiriPage } from './pages/Siri';
-import { Icon } from './icons';
+import { Icon, applyTheme, currentTheme } from './icons';
 import { useTyping } from './useTyping';
 import { DEFAULT_UNITS } from '../shared/units.ts';
+import { themeOf } from '../shared/themes.ts';
 import type { Op } from '../shared/log.ts';
 
 export interface ToastAction { label: string; run: () => void }
@@ -53,12 +54,17 @@ export function useSay() {
   return (text: string) => say(text, p, baby?.name);
 }
 
+/** The theme's friend (shared/themes.ts): their name and animal for text. */
+export function useFriend() {
+  return themeOf(useApp().settings.theme);
+}
+
 const TAB_LABEL: Record<Tab, string> = { today: 'Today', reports: 'Reports', baby: 'Baby', settings: 'Settings' };
 
 export function App() {
   const [paired, setPaired] = useState(() => !!getToken());
   const [baby, setBaby] = useState<Baby | null>(null);
-  const [settings, setSettings] = useState<AppSettings>({ ...DEFAULT_UNITS, show_nursing: false, show_sleep: false, feed_target_ml: null, night_start: 19, night_end: 7, feeding_parent: 'a' });
+  const [settings, setSettings] = useState<AppSettings>({ ...DEFAULT_UNITS, show_nursing: false, show_sleep: false, feed_target_ml: null, night_start: 19, night_end: 7, feeding_parent: 'a', theme: currentTheme() });
   const [caregivers, setCaregivers] = useState<Caregiver[]>([]);
   const [me, setMe] = useState<number | null>(null);
   const [growthVersion, setGrowthVersion] = useState(0);
@@ -129,6 +135,8 @@ export function App() {
   }, timerRunning);
 
   const typing = useTyping();
+  // The family's picture theme: art and colours follow it on both phones.
+  applyTheme(settings.theme);
 
   if (!paired) {
     return (

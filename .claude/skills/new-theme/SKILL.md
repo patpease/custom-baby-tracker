@@ -43,6 +43,15 @@ milestone sticker, `avatars/a` and `avatars/b`, `celebrate/treat`, and the
 face line icon as `tabs/today` and `settings/profile`. Everything else (UI
 icons, star, heart and leaf confetti, recap art) is shared.
 
+**The bow is the girl's.** Every picture of the friend (`bowArt()`: the
+mascot, the scenes and the stickers) is drawn twice: with the bow, and
+without it in a `no-bow/` folder beside the theme's files. The app shows the
+bow when the baby's profile says girl (`wearsBow`) and the bow-less set for a
+boy or when it isn't set. The caregiver-1 avatar's bow is the grown-up's and
+stays either way. You don't draw the twins by hand: `make_theme.py` redraws
+the friend with `bow=False` (`no_bow()` in `design/themes.py`), so your face
+function only has to honour `bow`.
+
 ## Steps
 
 Use an id that is one lowercase word, such as `fox`.
@@ -78,6 +87,10 @@ The master is 512 × 512:
   `trunk='up'` means "blowing a raspberry"; `snout_mouth` draws a tongue.
 - Draw in this order: back shapes (mane, ears), head, eyes, cheeks, muzzle,
   nose, mouth, heart, bow. When `hide_eyes` is true, leave the eyes out.
+- Draw the bow **only** with `bow_svg(...)` and **only** when `bow` is true.
+  Nothing else in the face may depend on it, and nothing else may use the
+  bow's colours (`#D9487F`, `#B8336A`): the tests find the bow by them. The
+  face must look finished without it.
 - Finish with `return place(cx, cy, s, rotate, body)`.
 - Colours: keep `INK` (`#2E2A4A`) for eyes and lines, `PINK` for inner ears,
   `CHEEK` for blush. Put the friend's own colours in a dict, like `LEO`.
@@ -122,8 +135,8 @@ block misses one, the light value wins in dark mode (the test catches it).
 ### 5. Draw everything
 
 ```bash
-python3 design/make_theme.py fox    # art into src/icons/themes/fox/ and design/app-icons/fox/
-npm run icons                       # the app icon PNGs (uses the installed Chromium)
+python3 design/make_theme.py fox    # art into src/icons/themes/fox/ (and its no-bow/) and design/app-icons/fox/
+npm run icons                       # the app icon PNGs, with and without the bow (uses the installed Chromium)
 ```
 
 Leave the other themes alone. `python3 design/make_theme.py` with no names
@@ -139,11 +152,14 @@ Render a contact sheet of the new art and check:
 - nothing important is cut off at the edges of a scene or sticker,
 - the `peekaboo` sticker hides the eyes (`stickers.py` puts paws over the
   face for any friend but Ellie),
+- the `no-bow/` pictures look finished, with no gap or stray shape where the
+  bow was,
 - day and night scenes both look right,
 - the line icon reads at 24 px in light and dark.
 
 Then run the app (`npm run db:migrate:local && npm run pages:dev`), pick the
-theme in **Settings → Theme**, and look at Today, Reports, Baby, Settings and
+theme in **Settings → Theme**, set **Baby → Profile → Growth charts for** to
+"A girl" and then "A boy" (the bow comes and goes), and look at Today, Reports, Baby, Settings and
 **Settings → picture book** at 390 px wide in **both** light and dark mode.
 
 ### 7. Check and finish
@@ -153,7 +169,8 @@ npm test && npm run build
 ```
 
 `tests/themes.test.ts` checks that the theme has every file and nothing
-extra, that its icons follow the rules, that its app icons exist, and that its
+extra, that every bowed picture has the bow and its `no-bow/` twin doesn't,
+that its icons follow the rules, that its app icons exist, and that its
 colours are complete and match `bg`. `tests/icons.test.ts` checks the shared
 rules. Add a line for the theme to the Themes section of `docs/ICONS.md` and
 the README's theme table.
@@ -172,4 +189,6 @@ The theme is a family setting that changes in the app, but an iPhone keeps
 the home-screen icon it was given. The icon follows the `APP_ICON` build
 variable (`elephant` by default). For GitHub deploys, set the Actions
 variable `APP_ICON` to the theme id. After a change, remove the app from the
-home screen and add it again to pick up the new icon.
+home screen and add it again to pick up the new icon. The icon wears the
+bow unless the build sets `APP_ICON_BOW=false` (it uses
+`design/app-icons/<id>/no-bow/`).

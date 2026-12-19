@@ -17,7 +17,7 @@ import { SiriPage } from './pages/Siri';
 import { Icon, applyTheme, currentTheme } from './icons';
 import { useTyping } from './useTyping';
 import { DEFAULT_UNITS } from '../shared/units.ts';
-import { themeOf } from '../shared/themes.ts';
+import { themeOf, wearsBow } from '../shared/themes.ts';
 import type { Op } from '../shared/log.ts';
 
 export interface ToastAction { label: string; run: () => void }
@@ -135,8 +135,9 @@ export function App() {
   }, timerRunning);
 
   const typing = useTyping();
-  // The family's picture theme: art and colours follow it on both phones.
-  applyTheme(settings.theme);
+  // The family's picture theme: art and colours follow it on both phones, and
+  // the friend wears a bow for a girl (shared/themes.ts, wearsBow).
+  applyTheme(settings.theme, baby ? wearsBow(baby.sex) : undefined);
 
   if (!paired) {
     return (

@@ -27,6 +27,24 @@ export const isTheme = (v: unknown): v is string => typeof v === 'string' && THE
 export const themeOf = (id: string | null | undefined): Theme => THEMES.find((t) => t.id === id) ?? THEMES[0];
 
 /**
+ * The pictures that show the friend, so wear the bow. The bow is the girl's:
+ * each of these also has a twin without it under no-bow/ (src/icons/no-bow/
+ * for the default theme, src/icons/themes/<id>/no-bow/ for the others), used
+ * when the baby's profile says boy or isn't set (`wearsBow`).
+ */
+export function bowArt(stickerKeys: readonly string[]): string[] {
+  const scenes = ['pond', 'hilltop', 'platform', 'spilled-milk', 'home'];
+  return [
+    'illustrations/mascot',
+    ...scenes.flatMap((s) => [`illustrations/${s}`, `illustrations/${s}-dark`]),
+    ...stickerKeys.map((k) => `stickers/${k}`),
+  ];
+}
+
+/** The friend wears a bow only for a girl (Baby → Profile → Growth charts for). */
+export const wearsBow = (sex: string | null | undefined) => sex === 'girl';
+
+/**
  * The art every theme other than the default draws for itself, under
  * src/icons/themes/<id>/. Anything else (UI icons, star, heart and leaf
  * confetti, the recap pieces) is shared and comes from src/icons/.

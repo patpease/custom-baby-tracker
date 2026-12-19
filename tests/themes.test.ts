@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { DEFAULT_THEME, THEMES, isTheme, themeOf, themedArt } from '../shared/themes.ts';
+import { DEFAULT_THEME, THEMES, bowArt, isTheme, themeOf, themedArt, wearsBow } from '../shared/themes.ts';
 import { STICKERS } from '../shared/stickers.ts';
 
 const walk = (dir: string): string[] =>
@@ -27,16 +27,35 @@ test('themes: ids are unique, the default comes first, unknown ids fall back to 
   assert.ok(isTheme('lion') && isTheme('bear') && !isTheme('LION') && !isTheme(3));
 });
 
+const keys = STICKERS.map((s) => s.key);
+const bowless = bowArt(keys).map((n) => `no-bow/${n}`);
+const list = (dir: string) => walk(dir).map((f) => f.slice(dir.length + 1).replace(/\.svg$/, '')).sort();
+
 test('every theme draws its whole set of art, and nothing else', () => {
-  const want = themedArt(STICKERS.map((s) => s.key)).sort();
+  const want = [...themedArt(keys), ...bowless].sort();
   for (const name of want) assert.ok(existsSync(`src/icons/${name}.svg`), `the default theme needs ${name}`);
   for (const t of others) {
     const dir = `src/icons/themes/${t.id}`;
-    const have = walk(dir).map((f) => f.slice(dir.length + 1).replace(/\.svg$/, '')).sort();
-    assert.deepEqual(have, want, `${t.id}: run python3 design/make_theme.py ${t.id}`);
+    assert.deepEqual(list(dir), want, `${t.id}: run python3 design/make_theme.py ${t.id}`);
   }
   // No folder for a theme the app doesn't know.
   for (const d of readdirSync('src/icons/themes')) assert.ok(isTheme(d) && d !== DEFAULT_THEME, `src/icons/themes/${d}`);
+});
+
+test('the bow is the girl\'s: every picture of the friend has a twin without it', () => {
+  assert.ok(wearsBow('girl') && !wearsBow('boy') && !wearsBow(null));
+  // The default theme's bow-less twins live in src/icons/no-bow/.
+  assert.deepEqual(list('src/icons/no-bow'), bowArt(keys).sort(), 'run python3 design/make_theme.py');
+  const BOW = 'stroke="#B8336A"';    // the bow's knot and outline (design/themes.py, bow_svg)
+  for (const t of THEMES) {
+    const root = t.id === DEFAULT_THEME ? 'src/icons' : `src/icons/themes/${t.id}`;
+    for (const name of bowArt(keys)) {
+      assert.ok(readFileSync(`${root}/${name}.svg`, 'utf8').includes(BOW), `${t.id} ${name} should wear the bow`);
+      const plain = readFileSync(`${root}/no-bow/${name}.svg`, 'utf8');
+      assert.ok(!plain.includes(BOW) && !plain.includes('#D9487F'), `${t.id} no-bow/${name} still has a bow`);
+      assert.doesNotMatch(plain, /<script|\son\w+=|href=|<image|<text/i, `${t.id} no-bow/${name}`);
+    }
+  }
 });
 
 test('theme art follows the icon rules: UI icons one colour, art nothing active', () => {
@@ -57,6 +76,12 @@ test('every theme has its app icons for APP_ICON builds', () => {
   for (const t of others) {
     for (const f of ['icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
       assert.ok(existsSync(`design/app-icons/${t.id}/${f}`), `design/app-icons/${t.id}/${f} (npm run icons)`);
+    }
+  }
+  // Every theme, Ellie too, has a bow-less icon for APP_ICON_BOW=false.
+  for (const t of THEMES) {
+    for (const f of ['icon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png']) {
+      assert.ok(existsSync(`design/app-icons/${t.id}/no-bow/${f}`), `design/app-icons/${t.id}/no-bow/${f} (npm run icons)`);
     }
   }
 });

@@ -133,7 +133,7 @@ def build():
                    + '<ellipse cx="72" cy="50" rx="7.5" ry="10.5" fill="#E6F2FF"/><path d="M67 44 l4 -4 M68 50 l7 -7" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>' + heart(72, 53, 0.35, '#FF8DB8'))
     S['sits'] = (9, sit(eyes='closed', mouth='smile') + sparkles((22, 28, 5), (74, 24, 4), (78, 52, 3)))
     # A mane or wide ears hide the arms, so other friends' paws go over the face.
-    paws = '' if HEAD is ellie else ''.join(f'<circle cx="{x}" cy="38.5" r="4" fill="{LIMB}"/>' for x in (43.5, 52.5))
+    paws = '' if getattr(HEAD, 'base', HEAD) is ellie else ''.join(f'<circle cx="{x}" cy="38.5" r="4" fill="{LIMB}"/>' for x in (43.5, 52.5))
     S['peekaboo'] = (9, sit(arms=[(36, 60, 43, 37), (60, 60, 53, 37)], eyes='open', mouth='smile', hide_eyes=True) + paws)
     S['babbles'] = (9, f'<g transform="translate(-12 6)">' + sit(eyes='open', mouth='open') + '</g>'
                     + bubble(60, 25, 16, 20, f'<path d="M60 35 q2.7 -5 5.3 0 t5.3 0 t5.3 0" stroke="{INK}" stroke-width="2" stroke-linecap="round" fill="none"/>'))

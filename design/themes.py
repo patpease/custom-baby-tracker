@@ -193,15 +193,34 @@ SPARKLES = ('<path d="M104 92 C109.6 114.4 109.6 114.4 132 120 C109.6 125.6 109.
             + star4(452, 314, 14, '#FFFFFF'))
 
 
-def mascot_svg(t):
+def no_bow(head):
+    """The same face with the bow always off: the boy's version of the art
+    (the bow is the girl's). Remembers the face it wraps as .base."""
+    def f(*a, **k):
+        return head(*a, **{**k, 'bow': False})
+    f.base = head
+    return f
+
+
+def strip_bow(svg):
+    """Ellie's hand-drawn files with the bow taken out (it is these two elements)."""
+    bow = ('<path d="M378 150 l-30 -20 v40 Z M378 150 l30 -20 v40 Z" fill="#D9487F" stroke="#B8336A" stroke-width="7" stroke-linejoin="round"/>',
+           '<circle cx="378" cy="150" r="10" fill="#B8336A"/>')
+    assert all(b in svg for b in bow), 'the bow is no longer where strip_bow expects it'
+    for b in bow:
+        svg = svg.replace(b + '\n', '').replace(b, '')
+    return svg
+
+
+def mascot_svg(t, bow=True):
     """The friend on their own (illustrations/mascot): Welcome, Baby, the recap."""
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{SPARKLES}{t.head(256, 262, 1, eyes="closed", heart=True, bow=True)}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{SPARKLES}{t.head(256, 262, 1, eyes="closed", heart=True, bow=bow)}</svg>'
 
 
-def app_icon_svg(t):
+def app_icon_svg(t, bow=True):
     sq, circle = t.icon_bg
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="{sq}"/>'
-            f'<circle cx="256" cy="282" r="176" fill="{circle}"/>{SPARKLES}{t.head(256, 270, 0.92, eyes="closed", heart=True, bow=True)}</svg>')
+            f'<circle cx="256" cy="282" r="176" fill="{circle}"/>{SPARKLES}{t.head(256, 270, 0.92, eyes="closed", heart=True, bow=bow)}</svg>')
 
 
 def avatar_svg(t, role):

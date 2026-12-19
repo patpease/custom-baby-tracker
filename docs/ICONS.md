@@ -19,7 +19,14 @@ yellow bear. Each draws its own copy of the animal-specific files under
 - `tabs/today` and `settings/profile` (the friend's face as a line icon)
 
 Everything else is shared. `src/icons.tsx` looks a name up in the current
-theme's folder first and falls back to `src/icons/`. Leo and Honey are drawn
+theme's folder first and falls back to `src/icons/`.
+
+The bow is the girl's. Every picture of the friend (`bowArt` in
+`shared/themes.ts`: mascot, scenes, stickers) has a bow-less twin in a
+`no-bow/` folder (`src/icons/no-bow/` for Ellie, `src/icons/themes/<id>/no-bow/`
+for the others), shown when the baby's profile says boy or isn't set. The
+generator draws both; the caregiver-1 avatar's bow is the grown-up's and
+stays. Leo and Honey are drawn
 entirely by `design/make_theme.py` from `design/themes.py`; their app icons
 are in `design/app-icons/<id>/`. Adding a friend:
 `.claude/skills/new-theme/SKILL.md`.

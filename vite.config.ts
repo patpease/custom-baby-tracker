@@ -11,6 +11,8 @@ const APP_SHORT_NAME = process.env.APP_SHORT_NAME || (APP_NAME.length > 12 ? APP
 const APP_ICON = process.env.APP_ICON || 'elephant';
 if (!isTheme(APP_ICON)) throw new Error(`APP_ICON must be one of the themes in shared/themes.ts, not "${APP_ICON}"`);
 const BG = themeOf(APP_ICON).bg[0];
+// The bow is the girl's: APP_ICON_BOW=false builds the icon without it.
+const APP_ICON_BOW = !/^(false|0|no)$/i.test(process.env.APP_ICON_BOW ?? '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
 /** Puts the name in index.html and writes manifest.webmanifest with it. */
@@ -35,11 +37,11 @@ function appName(): Plugin {
     generateBundle() {
       this.emitFile({ type: 'asset', fileName: 'manifest.webmanifest', source: `${JSON.stringify(manifest, null, 2)}\n` });
     },
-    // public/ holds Ellie's icons; another friend's (design/app-icons/<theme>/,
+    // public/ holds Ellie's icons; another friend's or a bow-less one (design/app-icons/<theme>/[no-bow/],
     // made by design/make_theme.py and npm run icons) replace them in dist.
     writeBundle(options) {
-      if (APP_ICON === 'elephant') return;
-      const from = `design/app-icons/${APP_ICON}`;
+      if (APP_ICON === 'elephant' && APP_ICON_BOW) return;
+      const from = `design/app-icons/${APP_ICON}${APP_ICON_BOW ? '' : '/no-bow'}`;
       const out = options.dir ?? 'dist';
       for (const [src, dest] of [['icon.svg', 'icon.svg'], ['icon.svg', 'favicon.svg'], ['apple-touch-icon.png', 'apple-touch-icon.png'], ['icon-192.png', 'icon-192.png'], ['icon-512.png', 'icon-512.png']]) {
         if (!existsSync(`${from}/${src}`)) throw new Error(`${from}/${src} is missing: run python3 design/make_theme.py ${APP_ICON} and npm run icons`);
@@ -58,10 +60,10 @@ export default defineConfig({
   build: {
     target: 'safari16',
     assetsDir: 'assets',
-    // Small art is inlined into the bundle, but only the default theme's: the
-    // other themes' files load on their own (cached for good, see _headers),
+    // Small art is inlined into the bundle, but only the default theme's with
+    // the bow: other themes' and bow-less files load on their own (cached for good, see _headers),
     // so every family doesn't download every friend.
-    assetsInlineLimit: (file) => (file.includes('/src/icons/themes/') ? false : undefined),
+    assetsInlineLimit: (file) => (file.includes('/src/icons/themes/') || file.includes('/src/icons/no-bow/') ? false : undefined),
   },
   server: {
     port: 5173,

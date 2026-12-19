@@ -37,6 +37,7 @@ jobs:
         env:
           APP_NAME: ${{ vars.APP_NAME }}
           APP_ICON: ${{ vars.APP_ICON }}
+          APP_ICON_BOW: ${{ vars.APP_ICON_BOW }}
         run: npm run deploy
 
   # The scheduled Worker that sends push reminders (cron/). A separate job, so

@@ -178,6 +178,11 @@ theme overrides the same tokens in a `:root[data-theme]` block, light and dark.
   `celebrate/treat`, `tabs/today`, `settings/profile`); everything else is
   shared. Other themes' art is never inlined into the bundle
   (`assetsInlineLimit` in `vite.config.ts`).
+- The bow is the girl's: with `sex = 'girl'` (`wearsBow`) the friend wears
+  it; for a boy or no sex set, every picture of the friend (`bowArt()`) comes
+  from a `no-bow/` folder first (`src/icons/no-bow/`,
+  `src/icons/themes/<id>/no-bow/`). Remembered on the phone as `ct.bow`.
+  The home-screen icon drops it with `APP_ICON_BOW=false`.
 - In text, name the friend with `useFriend()` (`friend.name`), never
   "Ellie". Art names are generic: `illustrations/mascot`, `celebrate/treat`.
 - All art is drawn by `design/make_theme.py` from `design/themes.py` (faces,

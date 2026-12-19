@@ -11,6 +11,7 @@
 #           it the app lives at https://PROJECT.pages.dev.
 # APP_NAME  optional name for the home-screen icon (default "Baby Tracker").
 # APP_ICON  optional friend on the home-screen icon: elephant (default), lion or bear.
+# APP_ICON_BOW  optional; false draws that icon without the bow (for a boy).
 #
 # Needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the environment.
 # Token permissions:
@@ -75,7 +76,7 @@ else
 fi
 
 echo "▸ Deploy"
-APP_NAME=${APP_NAME:-} APP_ICON=${APP_ICON:-} npm run deploy
+APP_NAME=${APP_NAME:-} APP_ICON=${APP_ICON:-} APP_ICON_BOW=${APP_ICON_BOW:-} npm run deploy
 npx wrangler deploy -c cron/wrangler.toml
 
 if [ -n "$DOMAIN" ]; then

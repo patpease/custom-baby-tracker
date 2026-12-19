@@ -94,7 +94,8 @@ into a chat.
 - **`APP_NAME`** (optional): the name under the home-screen icon, such as
   `Ava’s Tracker`. It defaults to **Baby Tracker**.
 - **`APP_ICON`** (optional): the friend on the home-screen icon, `elephant`
-  (the default), `lion` or `bear`. See [Themes](#themes).
+  (the default), `lion` or `bear`, and **`APP_ICON_BOW`** = `false` to draw
+  it without the bow. See [Themes](#themes).
 
 The project name and domain show up in public certificate logs, and the app
 name is in the page that anyone with the address can load (the data is not).
@@ -130,8 +131,8 @@ git push
 In your repository, under **Settings → Secrets and variables → Actions**:
 
 - **Secrets:** `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- **Variables:** `DEPLOY` = `true`, and `APP_NAME` and `APP_ICON` if you
-  chose them.
+- **Variables:** `DEPLOY` = `true`, and `APP_NAME`, `APP_ICON` and
+  `APP_ICON_BOW` if you chose them.
 
 From now on, every push to `main` runs the tests, applies new database
 migrations, and deploys the app and the reminders Worker
@@ -180,10 +181,15 @@ Pick one on the Welcome screen or in **Settings → Theme**. It's a family
 setting, so both phones change together, and **Settings → picture book**
 shows every piece of art in the current theme.
 
+The friend wears a **bow for a girl** and none for a boy (or when it isn't
+set), following **Baby → Profile → Growth charts for**. Every scene, sticker
+and picture of the friend changes with it, in all three themes.
+
 The **home-screen icon** is the one thing a setting can't change, because
 an iPhone keeps the icon it was given. Choose it when you build with
 `APP_ICON` (`elephant`, `lion` or `bear`): pass it to `npm run setup`, or set
-it as an Actions variable for GitHub deploys. To switch later, change it,
+it as an Actions variable for GitHub deploys. The icon wears the bow too;
+add `APP_ICON_BOW=false` for one without it. To switch later, change it,
 redeploy, then remove the app from the home screen and add it again. Your
 data is kept, but a re-added app has to be paired again, so do one phone at a
 time and pair it with a code from the other (**Settings → Show a pairing

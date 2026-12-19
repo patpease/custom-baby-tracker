@@ -15,6 +15,18 @@ and is shared so other families can run their own copy and shape it to fit.
 > guidance (as of 2026) to help you keep records. Your pediatrician's advice
 > comes first.
 
+<p align="center">
+  <img src="docs/screenshots/today.png" width="200" alt="Today: time since the last feed, amount fed against the daily target, pumping, diapers, milk in the fridge and sleep">
+  <img src="docs/screenshots/charts.png" width="200" alt="Reports: pumping by time of day and diapers per day charts">
+  <img src="docs/screenshots/growth.png" width="200" alt="Growth on the WHO percentile curves, doctor and home measurements">
+  <img src="docs/screenshots/today-dark.png" width="200" alt="Today in dark mode, for night feeds">
+</p>
+<p align="center">
+  <img src="docs/screenshots/milestones.png" width="200" alt="CDC milestone checklists with stickers">
+  <img src="docs/screenshots/recap.png" width="200" alt="The monthly recap, shareable as a GIF">
+</p>
+<p align="center"><sub>Screenshots use made-up demo data.</sub></p>
+
 ## What's in it
 
 | Area | What you get |
@@ -176,6 +188,8 @@ the Today tab icon and the app's colours, in light and dark mode.
 | `elephant` (default) | Ellie | Lilac-grey, pink inner ear | Peanut |
 | `lion` | Leo | Blue, with a scalloped mane | Paw print |
 | `bear` | Honey | Yellow | Honey pot |
+
+![The milestone stickers in each theme: Ellie the elephant, Leo the lion and Honey the bear](docs/screenshots/themes.png)
 
 Pick one on the Welcome screen or in **Settings → Theme**. It's a family
 setting, so both phones change together, and **Settings → picture book**

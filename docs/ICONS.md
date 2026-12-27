@@ -167,6 +167,8 @@ read on both themes, so they have no night twins.
 The rules, so new ones match:
 
 - The friend fills the sticker; the pose shows the milestone, then one prop.
+- Arms are the same length in every picture (about 40 to 50 on the 200 canvas):
+  move the head or the prop, never stretch an arm.
 - Outlines are a deeper shade of each part's own colour, never black. Only
   the eyes are dark.
 - One soft shade per shape, along the lower right. No gradients or filters.

@@ -413,7 +413,7 @@ def hands_to_mouth(s):
     s.sit()
     s.arm(**HUG[1])
     s.head(eyes='happy', mouth='o')
-    s.arm([(62, 130), (30, 134), (32, 104), (84, 105)], None, w=(22, 19))
+    s.arm([(64, 126), (42, 132), (46, 108), (76, 107)], None, w=(21, 18))
 
 
 def laughs(s):
@@ -473,9 +473,9 @@ def sits(s):
 
 def peekaboo(s):
     s.sit()
-    s.head(eyes='none')
-    s.arm([(62, 126), (32, 122), (48, 92), (80, 76)], None, w=(22, 21))
-    s.arm([(138, 126), (168, 122), (152, 92), (120, 76)], None, w=(22, 21))
+    s.head(100, 90, .92, 0, eyes='none')                      # tucked down, so the arms reach the eyes
+    s.arm([(65, 124), (46, 118), (54, 98), (81, 89)], None, w=(21, 19))
+    s.arm([(135, 124), (154, 118), (146, 98), (119, 89)], None, w=(21, 19))
 
 
 def babbles(s):
@@ -491,19 +491,19 @@ def babbles(s):
 
 
 def arms_up(s):
-    s.arm([(66, 118), (44, 112), (26, 92), (24, 62)], None, w=(22, 18))
-    s.arm([(134, 118), (156, 112), (174, 92), (176, 62)], None, w=(22, 18))
     s.sit()
-    s.head(100, 88, .84, 0, eyes='up')
+    s.head(100, 82, .84, 0, eyes='up')
+    s.arm([(66, 122), (50, 122), (37, 112), (32, 94)], None)
+    s.arm([(134, 122), (150, 122), (163, 112), (168, 94)], None)
     s.heart(100, 26, 1)
 
 
 def waves(s):
     s.arm((70, 116), (44, 142), -8, far=True, w=(20, 15))
     s.stand('still')
-    s.arm([(126, 118), (148, 124), (166, 112), (168, 88)], None, w=(21, 19))
     s.head(92, 74, .86, -6, eyes='open')
-    for x, y, h in ((176, 62, 18), (186, 54, 28)):
+    s.arm([(124, 120), (138, 125), (153, 118), (158, 100)], None)
+    for x, y, h in ((172, 80, 18), (182, 72, 28)):
         s.solid(limb([(x, y), (x + 5, y + h * .3), (x + 5, y + h * .7), (x + 1, y + h)], 6, 6), *SKY, 2.2)
 
 
@@ -557,8 +557,8 @@ def first_steps(s):
 def claps(s):
     s.sit()
     s.head(100, 74, .94, 0, eyes='happy')
-    s.arm([(62, 124), (42, 140), (62, 156), (88, 138)], None, w=(22, 16))
-    s.arm([(138, 124), (158, 140), (138, 156), (112, 138)], None, w=(22, 16))
+    s.arm([(66, 124), (50, 138), (64, 152), (88, 140)], None)
+    s.arm([(134, 124), (150, 138), (136, 152), (112, 140)], None)
     for side in (-1, 1):                                      # palms together
         with s.at(100 + side * 7, 130, 1, side * 8):
             s.solid(ell(0, 0, 8.5, 14), s.f.skin, s.f.shade, s.f.line)

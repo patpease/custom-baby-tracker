@@ -568,6 +568,14 @@ def claps(s):
                 s.solid(rect(dx - 3, -8 - (4 if dx == 0 else 0), 6, 14 + (4 if dx == 0 else 0), 3), *AMBER, 2.4)
 
 
+def duckling(s, x, y, k=1.0):
+    with s.at(x, y, k):
+        s.solid('M-22 2C-14 -4 -4 2 2 -2C-4 -12 0 -24 11 -24C22 -24 27 -12 21 -4C26 6 20 19 2 19C-14 19 -22 12 -22 2Z', *AMBER)
+        s.solid('M21 -16C28 -17 31 -13 31 -11C28 -8 24 -8 21 -9Z', *ORANGE, 2.4)
+        s.fill(ell(13, -14, 2.4), INK)
+        s.line('M-9 7Q-2 14 7 7', AMBER[2], 2.8)
+
+
 def points(s):
     s.arm((60, 118), (38, 144), -8, far=True, w=(20, 15))
     with s.at(-14, 0):
@@ -575,11 +583,7 @@ def points(s):
     s.head(78, 76, .84, 6, eyes='open')
     s.arm([(108, 118), (126, 124), (138, 114), (150, 100)], None, w=(21, 15))
     s.arm([(148, 102), (152, 98), (155, 95), (158, 92)], None, w=(9, 8))
-    with s.at(168, 58):                                      # a duckling
-        s.solid('M-22 2C-14 -4 -4 2 2 -2C-4 -12 0 -24 11 -24C22 -24 27 -12 21 -4C26 6 20 19 2 19C-14 19 -22 12 -22 2Z', *AMBER)
-        s.solid('M21 -16C28 -17 31 -13 31 -11C28 -8 24 -8 21 -9Z', *ORANGE, 2.4)
-        s.fill(ell(13, -14, 2.4), INK)
-        s.line('M-9 7Q-2 14 7 7', AMBER[2], 2.8)
+    duckling(s, 168, 58)
 
 
 def stacks(s):

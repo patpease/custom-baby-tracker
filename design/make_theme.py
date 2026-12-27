@@ -20,9 +20,9 @@ and the recap pieces are shared by every theme and stay in src/icons/.
 import sys
 from pathlib import Path
 
-import illustrations as il
+import pictures as pic
 import stickers as st
-from themes import THEMES, ELEPHANT, mascot_svg, app_icon_svg, avatar_svg, no_bow, strip_bow
+from themes import ELEPHANT, THEMES
 
 ROOT = Path(__file__).resolve().parent.parent
 ICONS = ROOT / 'src' / 'icons'
@@ -34,45 +34,39 @@ def out_dir(t):
 
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(text.rstrip('\n') + '\n')
 
 
-def friend_art(t, head, out, bow=True):
-    """Every picture that shows the friend: scenes, day and night, and stickers."""
-    for name, scene in il.SCENES.items():
-        write(out / 'illustrations' / f'{name}.svg', il.frame(name, t.day, scene(t.day, False, head)))
-        write(out / 'illustrations' / f'{name}-dark.svg', il.frame(name, t.night, scene(t.night, True, head)))
-    return st.draw_all(t.sticker, out / 'stickers', bow)
+def friend_art(t, out, bow):
+    """Every picture that shows the friend: the mascot, the scenes by day and night, the stickers."""
+    write(out / 'illustrations' / 'mascot.svg', pic.mascot(t.friend, bow))
+    for name in pic.SCENES:
+        write(out / 'illustrations' / f'{name}.svg', pic.scene(name, t.friend, t.day, False, bow))
+        write(out / 'illustrations' / f'{name}-dark.svg', pic.scene(name, t.friend, t.night, True, bow))
+    return st.draw_all(t.friend, out / 'stickers', bow)
 
 
 def make(t):
     out = out_dir(t)
-    n = friend_art(t, t.head, out)
-    friend_art(t, no_bow(t.head), out / 'no-bow', bow=False)
-    # Confetti: the shared pieces live with the default theme only.
-    if t is ELEPHANT:
-        for name, svg in il.CONFETTI.items():
-            write(out / 'celebrate' / f'{name}.svg', svg)
-    else:
-        write(out / 'celebrate' / 'treat.svg', t.treat)
-    if 'mascot' not in t.hand_made:
-        write(out / 'illustrations' / 'mascot.svg', mascot_svg(t))
-        write(out / 'no-bow' / 'illustrations' / 'mascot.svg', mascot_svg(t, bow=False))
-    else:
-        write(out / 'no-bow' / 'illustrations' / 'mascot.svg', strip_bow((out / 'illustrations' / 'mascot.svg').read_text()))
-    if 'avatars' not in t.hand_made:
-        for role in ('a', 'b'):
-            write(out / 'avatars' / f'{role}.svg', avatar_svg(t, role))
-    if 'icons' not in t.hand_made:
-        write(out / 'tabs' / 'today.svg', t.face_icon)
-        write(out / 'settings' / 'profile.svg', t.face_icon)
+    n = friend_art(t, out, True)
+    friend_art(t, out / 'no-bow', False)
+    for role in ('a', 'b'):
+        write(out / 'avatars' / f'{role}.svg', pic.avatar(t.friend, role, t.avatar_bow_y, t.avatar_scale, t.dark))
+    write(out / 'celebrate' / 'treat.svg', pic.small(t.treat))
+    write(out / 'tabs' / 'today.svg', t.face_icon)
+    write(out / 'settings' / 'profile.svg', t.face_icon)
     icons = ROOT / 'design' / 'app-icons' / t.id
-    if 'app-icon' not in t.hand_made:
-        write(icons / 'icon.svg', app_icon_svg(t))
-        write(icons / 'no-bow' / 'icon.svg', app_icon_svg(t, bow=False))
+    if t is ELEPHANT:                      # her files also hold what every theme shares
+        for name, draw in pic.CONFETTI.items():
+            write(out / 'celebrate' / f'{name}.svg', pic.small(draw))
+        for name in pic.RECAP:
+            write(out / 'recap' / f'{name}.svg', pic.recap(name))
+        for name in ('icon', 'favicon'):   # the default build's icon
+            write(ROOT / 'public' / f'{name}.svg', pic.app_icon(t.friend, t.icon_bg))
     else:
-        write(icons / 'no-bow' / 'icon.svg', strip_bow((ROOT / 'public' / 'icon.svg').read_text()))
-    print(f'{t.id}: {n} stickers, {len(il.SCENES)} scenes written to {out.relative_to(ROOT)}')
+        write(icons / 'icon.svg', pic.app_icon(t.friend, t.icon_bg))
+    write(icons / 'no-bow' / 'icon.svg', pic.app_icon(t.friend, t.icon_bg, bow=False))
+    print(f'{t.id}: {n} stickers, {len(pic.SCENES)} scenes written to {out.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

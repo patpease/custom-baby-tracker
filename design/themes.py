@@ -6,7 +6,7 @@
 
 A theme is a face drawn on the 512 master (centred on (256, 262), head radius
 about 118, eyes at (214, 244) and (298, 244)), day and night colours for the
-scenes, body and prop colours for the stickers, a "treat" for the confetti,
+scenes, a head and colours for the stickers, a "treat" for the confetti,
 the two caregiver avatars, two line icons and the app icon. design/make_theme.py
 draws everything from it. To add one, copy LION below and see
 .claude/skills/new-theme/SKILL.md.
@@ -15,6 +15,7 @@ import math
 from dataclasses import dataclass, field
 from typing import Callable
 
+import stickers as st
 from illustrations import DAY, NIGHT, INK, ellie, star4
 
 PINK = '#FFC2D6'   # the inner ear every friend shares
@@ -104,6 +105,70 @@ def honey(cx, cy, s, eyes='closed', heart=False, bow=True, worried=False, rotate
     return place(cx, cy, s, rotate, body)
 
 
+# ── the sticker heads (design/stickers.py) ──────────────────────────────────
+# Centred on (0, 0) with a head radius of about 43, eyes near y -3. mouth is
+# grin (open), smile, o (cooing) or tongue (a raspberry).
+def snout(s, mouth, y, nose, dx=0):
+    """The nose and the mouth under it, for friends with a muzzle."""
+    line = nose
+    if mouth in ('grin', 'o'):
+        if mouth == 'grin':
+            s.fill(f'M-15 {y + 8}Q0 {y + 13} 15 {y + 8}C15 {y + 24} 7 {y + 28} 0 {y + 28}C-7 {y + 28} -15 {y + 24} -15 {y + 8}Z', st.MOUTH)
+            s.fill(f'M-9 {y + 23}C-5 {y + 17} 5 {y + 17} 9 {y + 23}C5 {y + 28.5} -5 {y + 28.5} -9 {y + 23}Z', st.TONGUE)
+        else:
+            s.fill(st.ell(0, y + 17, 7, 8), st.MOUTH)
+            s.fill(st.ell(0, y + 21, 4.4, 3.2), st.TONGUE)
+        s.line(f'M0 {y + 2}L0 {y + 9}', line, 3)
+    else:
+        if mouth == 'tongue':
+            s.solid(f'M-7 {y + 11}C-8 {y + 26} -5 {y + 31} 0 {y + 31}C5 {y + 31} 8 {y + 26} 7 {y + 11}Z', st.TONGUE, '#EE6890', '#B93A70')
+        s.line(f'M0 {y + 2}L0 {y + 9}M-12 {y + 9}Q-6 {y + 17} 0 {y + 9}Q6 {y + 17} 12 {y + 9}', line, 3.4)
+    s.fill(f'M-9 {y - 5}C-5 {y - 8} 5 {y - 8} 9 {y - 5}C11 {y - 1} 4 {y + 5} 0 {y + 5}C-4 {y + 5} -11 {y - 1} -9 {y - 5}Z', nose)
+    s.fill(st.ell(-3, y - 3.5, 3, 1.5), st.WHITE, .55)
+
+
+def leo_head(s, eyes='open', mouth='grin'):
+    f, n, r = s.f, 11, 53
+    pts = [(r * math.cos(math.radians(a)), 1 + r * math.sin(math.radians(a))) for a in (360 / n * i - 90 - 180 / n for i in range(n + 1))]
+    mane = f'M{pts[0][0]:.1f} {pts[0][1]:.1f}'
+    for i in range(n):                                       # one scallop per lock
+        a0, a1 = (math.radians(360 / n * (i + k) - 90 - 180 / n) for k in (.08, .92))
+        mane += (f'C{74 * math.cos(a0):.1f} {1 + 74 * math.sin(a0):.1f} {74 * math.cos(a1):.1f} {1 + 74 * math.sin(a1):.1f} '
+                 f'{pts[i + 1][0]:.1f} {pts[i + 1][1]:.1f}')
+    s.solid(mane + 'Z', '#6F9CE0', '#5583CB', '#3C62A3')
+    for x in (-30, 30):
+        s.solid(st.ell(x, -33, 13), f.skin, f.shade, f.line)
+        s.fill(st.ell(x, -32, 7), PINK)
+    s.solid(st.ell(0, 1, 42, 39), f.skin, f.shade, f.line)
+    s.solid('M-13 -37C-10 -50 -3 -45 0 -54C3 -45 10 -50 13 -37C7 -40 4 -36 0 -28C-4 -36 -7 -40 -13 -37Z', '#6F9CE0', '#5583CB', '#3C62A3', 2.6)
+    s.cheeks(30, 12, .85)
+    s.fill(st.ell(-9, 14, 13, 10.5), '#F1F6FE')
+    s.fill(st.ell(9, 14, 13, 10.5), '#F1F6FE')
+    snout(s, mouth, 8, '#3F4C7C')
+    s.eyes(eyes, 18, .95)
+    s.hair_bow(35, -44)
+
+
+def honey_head(s, eyes='open', mouth='grin'):
+    f = s.f
+    for x in (-34, 34):
+        s.solid(st.ell(x, -31, 18), f.far, f.far_shade, f.line)
+        s.fill(st.ell(x, -30, 10), PINK)
+    s.solid('M0 -44C30 -44 49 -24 48 3C47 27 27 38 0 38C-27 38 -47 27 -48 3C-49 -24 -30 -44 0 -44Z', f.skin, f.shade, f.line)
+    s.cheeks(34, 13, .95)
+    s.fill(st.ell(0, 16, 22, 16.5), '#FFF3D3')
+    snout(s, mouth, 9, '#5A3E2B')
+    s.eyes(eyes, 20)
+    s.hair_bow(32, -41)
+
+
+ELLIE_STICKER = st.ELLIE
+LEO_STICKER = st.Friend(skin='#C3D9F8', shade='#A3C1EC', far='#AFCAF2', far_shade='#92B3E4', belly='#E9F2FE', pad=PINK, line='#5276B4',
+                        prop=('#F3D59B', '#E2BC74', '#AD8238'), head=leo_head)
+HONEY_STICKER = st.Friend(skin='#F9D16F', shade='#ECB848', far='#F0C25A', far_shade='#DFA83A', belly='#FFF0C9', pad='#FFF0C9', line='#AE7820',
+                          prop=('#A9D3C8', '#86BBAE', '#4F8C7E'), head=honey_head)
+
+
 # ── line icons (24 × 24, 2 px round strokes, currentColor) ──────────────────
 def line_icon(inner):
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -145,12 +210,7 @@ class Theme:
     head: Callable[..., str]
     day: dict
     night: dict
-    body: str                     # sticker body
-    limb: str
-    pad: str
-    deep: str                     # the belly button on the cord sticker
-    prop: str                     # furniture and outlines in the stickers
-    prop2: str
+    sticker: st.Friend            # the sticker colours and head
     treat: str = ''               # celebrate/treat.svg
     face_icon: str = ''           # tabs/today.svg and settings/profile.svg
     icon_bg: tuple = ('#F2EDFB', '#E3DBF6')   # the app icon's square and circle
@@ -160,7 +220,7 @@ class Theme:
 
 
 ELEPHANT = Theme('elephant', 'Ellie', 'elephant', ellie, DAY, NIGHT,
-                 body='#B7B0DE', limb='#A49DD2', pad='#FFC2D6', deep='#9C95C8', prop='#8E86BC', prop2='#A69FD0',
+                 sticker=ELLIE_STICKER,
                  # Ellie came first: her avatars, mascot, line icons and app icon were drawn by hand.
                  hand_made={'avatars', 'mascot', 'icons', 'app-icon'})
 
@@ -171,7 +231,7 @@ LION = Theme('lion', 'Leo', 'lion', leo,
              night={**NIGHT, 'sky': '#1E2A4E', 'sky2': '#151E3A', 'hill': '#253660', 'hill2': '#2B3E70', 'trees': '#344C86',
                     'stone': '#4A5E8A', 'stone2': '#3D4F78', 'city': '#3A5088', 'house': '#5E5A7E', 'house2': '#4E4A6E',
                     'roof': '#2F4478', 'platform': '#334670'},
-             body='#A9C7F0', limb='#8FB4EA', pad=PINK, deep='#5E8DD6', prop='#6F8FC4', prop2='#8FAADA',
+             sticker=LEO_STICKER,
              treat=PAW, face_icon=LION_FACE_ICON, icon_bg=('#EAF2FD', '#D3E3F8'), avatar_bow_y=8.5)
 
 BEAR = Theme('bear', 'Honey', 'bear', honey,
@@ -181,7 +241,7 @@ BEAR = Theme('bear', 'Honey', 'bear', honey,
              night={**NIGHT, 'sky': '#2E2716', 'sky2': '#1F1A0F', 'hill': '#3C3320', 'hill2': '#463B24', 'trees': '#52452A',
                     'stone': '#5E5440', 'stone2': '#4E4636', 'city': '#54482C', 'house': '#6A5040', 'house2': '#5A4236',
                     'roof': '#4C3D1E', 'platform': '#463C28'},
-             body='#F2C14E', limb='#E3A93A', pad='#FFF0C9', deep='#C98500', prop='#B98A30', prop2='#D9AE5C',
+             sticker=HONEY_STICKER,
              treat=HONEY_POT, face_icon=BEAR_FACE_ICON, icon_bg=('#FFF7E0', '#FBE7B0'), avatar_bow_y=13)
 
 THEMES = {t.id: t for t in (ELEPHANT, LION, BEAR)}
@@ -195,11 +255,8 @@ SPARKLES = ('<path d="M104 92 C109.6 114.4 109.6 114.4 132 120 C109.6 125.6 109.
 
 def no_bow(head):
     """The same face with the bow always off: the boy's version of the art
-    (the bow is the girl's). Remembers the face it wraps as .base."""
-    def f(*a, **k):
-        return head(*a, **{**k, 'bow': False})
-    f.base = head
-    return f
+    (the bow is the girl's)."""
+    return lambda *a, **k: head(*a, **{**k, 'bow': False})
 
 
 def strip_bow(svg):

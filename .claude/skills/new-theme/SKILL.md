@@ -30,7 +30,7 @@ instead.
 | Piece | Where | What it does |
 |---|---|---|
 | Theme list | `shared/themes.ts` (`THEMES`) | id, name, animal, treat name, page background light/dark. The server accepts only these ids. |
-| Drawing | `design/themes.py` | The face function, scene colours, sticker colours, treat, line icon, app-icon colours. |
+| Drawing | `design/themes.py` | The two face functions (scenes, stickers), scene and sticker colours, treat, line icon, app-icon colours. |
 | Generator | `design/make_theme.py` | Draws every file for a theme from `design/themes.py`. |
 | Art | `src/icons/themes/<id>/` | The theme's own copies. `src/icons.tsx` looks here first and falls back to `src/icons/`. |
 | Colours | `src/styles.css` | `:root[data-theme='<id>']` blocks, one light and one inside the dark media block. |
@@ -104,10 +104,16 @@ it to `THEMES`:
   the sky, hills, trees, stone, city, house, roof and platform keys toward the
   friend's colour. Keep grass and water greens and blues so scenes stay
   readable. Night colours are dark and low in saturation, for night feeds.
-- `body`, `limb`, `pad`: the sticker body (a little darker than the face),
-  arms and legs (darker again), and paw pads.
-- `deep`: the belly button on the cord sticker. `prop`, `prop2`: furniture and
-  book outlines in the stickers, in a muted version of the friend's colour.
+- `sticker`: an `st.Friend(...)` like `LEO_STICKER`. `skin` and `shade` are
+  the body and its soft shade; `far` and `far_shade` the limbs on the far side
+  (a little darker); `belly`, `pad`; `line` the outline, a deep shade of the
+  friend's own colour, never black; `prop` the furniture (fill, shade, line)
+  in a colour that stands apart from the friend. `head` is a second face
+  function, for the stickers, modelled on `leo_head()` and `honey_head()`:
+  centred on (0, 0), radius about 43, inside about ±75. It takes `eyes` and
+  `mouth` (`grin`, `smile`, `o`, `tongue`), draws every outlined shape with
+  `s.solid(...)`, and ends with `s.eyes(eyes)` and `s.hair_bow(x, y)`. Draw the
+  bow only with `hair_bow`. The style rules are under Batch 5 in `docs/ICONS.md`.
 - `treat`: a 48 × 48 SVG (use `svg48(...)`), one or two colours, simple.
 - `face_icon`: the face as a UI line icon via `line_icon(...)`: 24 × 24, 2 px
   round strokes, `currentColor` only, no fills or fixed colours. It must read
@@ -148,10 +154,9 @@ byte-identical (`git status` shows no change under `src/icons/` outside
 
 Render a contact sheet of the new art and check:
 
-- the face reads at sticker size (96 px) and avatar size (26 px),
+- the face reads at sticker size (84 px, and 44 px in the list) and avatar size (26 px),
 - nothing important is cut off at the edges of a scene or sticker,
-- the `peekaboo` sticker hides the eyes (`stickers.py` puts paws over the
-  face for any friend but Ellie),
+- the `peekaboo` sticker hides the eyes, and `hands-to-mouth` reaches the mouth,
 - the `no-bow/` pictures look finished, with no gap or stray shape where the
   bow was,
 - day and night scenes both look right,

@@ -37,31 +37,18 @@ def write(path, text):
     path.write_text(text)
 
 
-def sticker_keys():
-    src = (ROOT / 'shared' / 'stickers.ts').read_text()
-    return [line.split("key: '")[1].split("'")[0] for line in src.splitlines() if "key: '" in line]
-
-
-def friend_art(t, head, out):
+def friend_art(t, head, out, bow=True):
     """Every picture that shows the friend: scenes, day and night, and stickers."""
     for name, scene in il.SCENES.items():
         write(out / 'illustrations' / f'{name}.svg', il.frame(name, t.day, scene(t.day, False, head)))
         write(out / 'illustrations' / f'{name}-dark.svg', il.frame(name, t.night, scene(t.night, True, head)))
-    # Stickers: swap the sticker module's colours and face for this theme's.
-    st.HEAD, st.BODY, st.LIMB, st.PAD, st.DEEP, st.PROP, st.PROP2 = head, t.body, t.limb, t.pad, t.deep, t.prop, t.prop2
-    S = st.build()
-    keys = sticker_keys()
-    missing, extra = [k for k in keys if k not in S], [k for k in S if k not in keys]
-    assert not missing and not extra, f'stickers out of step with shared/stickers.ts: missing {missing}, extra {extra}'
-    for key, (months, inner) in S.items():
-        write(out / 'stickers' / f'{key}.svg', st.sticker(months, inner))
-    return S
+    return st.draw_all(t.sticker, out / 'stickers', bow)
 
 
 def make(t):
     out = out_dir(t)
-    S = friend_art(t, t.head, out)
-    friend_art(t, no_bow(t.head), out / 'no-bow')
+    n = friend_art(t, t.head, out)
+    friend_art(t, no_bow(t.head), out / 'no-bow', bow=False)
     # Confetti: the shared pieces live with the default theme only.
     if t is ELEPHANT:
         for name, svg in il.CONFETTI.items():
@@ -85,7 +72,7 @@ def make(t):
         write(icons / 'no-bow' / 'icon.svg', app_icon_svg(t, bow=False))
     else:
         write(icons / 'no-bow' / 'icon.svg', strip_bow((ROOT / 'public' / 'icon.svg').read_text()))
-    print(f'{t.id}: {len(S)} stickers, {len(il.SCENES)} scenes written to {out.relative_to(ROOT)}')
+    print(f'{t.id}: {n} stickers, {len(il.SCENES)} scenes written to {out.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

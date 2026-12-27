@@ -185,9 +185,11 @@ theme overrides the same tokens in a `:root[data-theme]` block, light and dark.
   The home-screen icon drops it with `APP_ICON_BOW=false`.
 - In text, name the friend with `useFriend()` (`friend.name`), never
   "Ellie". Art names are generic: `illustrations/mascot`, `celebrate/treat`.
-- All art is drawn by `design/make_theme.py` from `design/themes.py` (faces,
-  palettes, sticker colours). Ellie's avatars, mascot, line icons and app
-  icon are hand-drawn (`hand_made`). The home-screen icon is build-time
+- All art is one style, the soft cut-out (thin tinted outlines, never black;
+  rules in `docs/ICONS.md`), drawn by `design/make_theme.py` from
+  `design/themes.py` (heads, palettes), `design/stickers.py` (stickers) and
+  `design/pictures.py` (mascot, scenes, avatars, confetti, recap, app icon).
+  Don't edit the SVGs. The other UI icons are drawn by hand. The home-screen icon is build-time
   (`APP_ICON`, `design/app-icons/<id>/`).
 - Theme colour blocks never touch `--k-*` or `--recap-*`, and each dark block
   sets every token its light block does. `tests/themes.test.ts` checks this

@@ -26,20 +26,19 @@ The bow is the girl's. Every picture of the friend (`bowArt` in
 `no-bow/` folder (`src/icons/no-bow/` for Ellie, `src/icons/themes/<id>/no-bow/`
 for the others), shown when the baby's profile says boy or isn't set. The
 generator draws both; the caregiver-1 avatar's bow is the grown-up's and
-stays. Leo and Honey are drawn
-entirely by `design/make_theme.py` from `design/themes.py`; their app icons
-are in `design/app-icons/<id>/`. Adding a friend:
+stays. Every friend is drawn by `design/make_theme.py` from `design/themes.py`;
+Leo's and Honey's app icons are in `design/app-icons/<id>/`, Ellie's in `public/`. Adding a friend:
 `.claude/skills/new-theme/SKILL.md`.
 
 ## How the files are made
 
 | Kind | Canvas | Colour |
 |---|---|---|
-| **UI icons** (tabs, actions, settings, options) | `viewBox="0 0 24 24"`, 2 px margin | One colour, `currentColor`. Stroke 2 px, round caps and joins. |
-| **Art** (Ellie, illustrations, milestone stickers, avatars) | 512 × 512, 240 × 180 or 200 × 200 (stickers) | Full colour from the palette; must read on lilac cream `#F7F4FC` and night `#17152A`. |
+| **UI icons** (tabs, actions, settings, options) | `viewBox="0 0 24 24"`, 2 px margin | One colour, `currentColor`. Stroke 2 px, round caps and joins. Closed shapes are filled with the same colour at 20% (`fill-opacity=".2"`); plain signs (arrows, plus, check) stay lines. |
+| **Art** (Ellie, illustrations, milestone stickers, avatars) | 200 × 200 (stickers, mascot, avatars), 240 × 180 (scenes, recap), 72 × 72 (confetti) or 512 × 512 (app icon) | Full colour from the palette; must read on lilac cream `#F7F4FC` and night `#17152A`. |
 
 Plain SVG only: no raster images, text, scripts, links or external fonts.
-Palette: Ellie `#9C95C8`, Ellie deep `#6E6994`, lilac cream `#F7F4FC`, inner
+Palette: Ellie `#C1B7EE`, her outline `#6F60AE`, lilac cream `#F7F4FC`, inner
 ear `#FFC2D6`, rose `#B8336A`, butter `#FFD66B`, mint `#9EE6CF`, ink `#2E2A4A`,
 night `#17152A`.
 
@@ -130,16 +129,18 @@ brown, black, red, white/grey), the same in both themes, with a theme edge.
 | ✅ | `avatars/a.svg` | Caregiver 1: rose disc, butter bow, lashes |
 | ✅ | `avatars/b.svg` | Caregiver 2: teal disc, round glasses |
 
-Round badges (white ring, same disc
-colours), with grown-up elephants in Ellie's lilac. `viewBox="0 0 48 48"`;
+Round badges (white ring, same disc colours in every theme) with a grown-up
+version of the theme's friend. `viewBox="0 0 200 200"`;
 shown at 44 px in lists and 26 px on entries. `avatarName(role)` in
 `src/icons.tsx` picks the file.
 
 ## Batch 4: scene illustrations and confetti
 
-Scenes are 240 × 180, drawn by `design/illustrations.py` (regenerate with
-`python3 design/make_theme.py`; each friend's face is defined once, Ellie's in
-`illustrations.py`, the others in `design/themes.py`). Each has a `-dark` night twin that
+Scenes are 240 × 180, drawn by `design/pictures.py` (regenerate with
+`python3 design/make_theme.py`). The friend is the same one as in the
+stickers. What is near has a tinted outline and one shade; sky, hills and far
+trees are flat, so the friend stands out. The mascot and the app icon have the
+stickers' white edge; confetti has the outline and no edge. Each scene has a `-dark` night twin that
 `<Art>` swaps in under dark mode.
 
 | | File | Where |
@@ -166,6 +167,8 @@ read on both themes, so they have no night twins.
 The rules, so new ones match:
 
 - The friend fills the sticker; the pose shows the milestone, then one prop.
+- Arms are the same length in every picture (about 40 to 50 on the 200 canvas):
+  move the head or the prop, never stretch an arm.
 - Outlines are a deeper shade of each part's own colour, never black. Only
   the eyes are dark.
 - One soft shade per shape, along the lower right. No gradients or filters.

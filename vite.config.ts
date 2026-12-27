@@ -15,6 +15,9 @@ const BG = themeOf(APP_ICON).bg[0];
 const APP_ICON_BOW = !/^(false|0|no)$/i.test(process.env.APP_ICON_BOW ?? '');
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
+/** Art shown when there's no connection, so it must already be on the phone: it goes into the bundle. The rest is cached as it's seen. */
+const OFFLINE_ART = /icons\/(illustrations\/(platform|spilled-milk)(-dark)?|avatars\/\w+|celebrate\/\w+)\.svg$/;
+
 /** Puts the name in index.html and writes manifest.webmanifest with it. */
 function appName(): Plugin {
   const manifest = {
@@ -60,10 +63,10 @@ export default defineConfig({
   build: {
     target: 'safari16',
     assetsDir: 'assets',
-    // Small art is inlined into the bundle, but only the default theme's with
+    // Small art and what's shown offline are inlined into the bundle, but only the default theme's with
     // the bow: other themes' and bow-less files load on their own (cached for good, see _headers),
     // so every family doesn't download every friend.
-    assetsInlineLimit: (file) => (file.includes('/src/icons/themes/') || file.includes('/src/icons/no-bow/') ? false : undefined),
+    assetsInlineLimit: (file) => (file.includes('/src/icons/themes/') || file.includes('/src/icons/no-bow/') ? false : OFFLINE_ART.test(file) ? true : undefined),
   },
   server: {
     port: 5173,
